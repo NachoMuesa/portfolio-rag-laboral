@@ -55,20 +55,36 @@ class Embedder(Protocol):
     def embed_query(self, text: str) -> np.ndarray: ...
 
 
-class FastEmbedder:
-    """Local ONNX embeddings (no API key). The model is downloaded once and cached by fastembed."""
+ONNX_FILES = {"completo": "onnx/model.onnx", "cuantizado": "onnx/model_quantized.onnx"}
 
-    def __init__(self, model: str = EMBEDDING_MODEL) -> None:
-        from fastembed import TextEmbedding
 
-        self.model_name = model
-        self._model = TextEmbedding(model)
+class OnnxEmbedder:
+    """The model's own ONNX export, mean-pooled and normalized: the same computation transformers.js does
+    in the browser with `pooling: "mean", normalize: true`, so vectors built here match the demo's queries."""
+
+    def __init__(self, variant: str = "cuantizado", model: str = EMBEDDING_MODEL) -> None:
+        import onnxruntime as ort
+        from huggingface_hub import hf_hub_download
+        from tokenizers import Tokenizer
+
+        self.model_name = f"{model.split('/')[-1]}-{variant}"
+        self._tokenizer = Tokenizer.from_file(hf_hub_download(model, "tokenizer.json"))
+        self._session = ort.InferenceSession(hf_hub_download(model, ONNX_FILES[variant]),
+                                             providers=["CPUExecutionProvider"])
+
+    def _embed(self, text: str) -> np.ndarray:
+        encoding = self._tokenizer.encode(text)
+        ids = np.array([encoding.ids], dtype=np.int64)
+        mask = np.array([encoding.attention_mask], dtype=np.int64)
+        hidden = self._session.run(None, {"input_ids": ids, "attention_mask": mask})[0][0]
+        vector = (hidden * mask[0][:, None]).sum(axis=0) / mask.sum()
+        return vector / np.linalg.norm(vector)
 
     def embed_documents(self, texts: list[str]) -> np.ndarray:
-        return np.vstack(list(self._model.embed(texts, batch_size=16)))
+        return np.vstack([self._embed(t) for t in texts])
 
     def embed_query(self, text: str) -> np.ndarray:
-        return next(iter(self._model.query_embed(text)))
+        return self._embed(text)
 
 
 @dataclass(frozen=True)
@@ -125,6 +141,9 @@ class Retriever:
             return [(d, 0.0) for d in fused[:depth]]
         raise ValueError(f"unknown mode: {mode}")
 
+    def article(self, article_id: str) -> Article:
+        return self._by_id[article_id]
+
     def search(self, query: str, k: int = 5, mode: str = "hybrid") -> list[Hit]:
         return [Hit(self._by_id[d], s, r) for r, (d, s) in enumerate(self.ranking(query, mode)[:k], start=1)]
 
@@ -151,19 +170,27 @@ def load_articles(path: Path = PROCESSED / "articulos.jsonl") -> list[Article]:
         return [Article(**{k: v for k, v in json.loads(line).items() if k in fields}) for line in fh]
 
 
-def load_retriever(with_embeddings: bool = True, processed: Path = PROCESSED) -> Retriever:
-    """Build the retriever, reusing document vectors cached on disk for the same corpus and model."""
+def load_retriever(with_embeddings: bool = True, variant: str = "cuantizado", doc_variant: str | None = None,
+                   processed: Path = PROCESSED) -> Retriever:
+    """Build the retriever, reusing document vectors cached on disk for the same corpus and model.
+
+    `variant` embeds the questions; `doc_variant` (default: the same) embeds the articles. The demo indexes the
+    articles once with the full model and embeds questions with the quantized one, which is what the browser runs.
+    The cache is a local build artifact (git-ignored): it is rebuilt when the corpus or the model changes."""
     articles = load_articles(processed / "articulos.jsonl")
     if not with_embeddings:
         return Retriever(articles)
-    embedder = FastEmbedder()
+    doc_variant = doc_variant or variant
+    query_embedder = OnnxEmbedder(variant)
+    doc_embedder = query_embedder if doc_variant == variant else OnnxEmbedder(doc_variant)
     active = [a for a in articles if not a.derogado]
     digest = hashlib.sha256("\n".join(document_text(a) for a in active).encode("utf-8")).hexdigest()[:16]
-    cache = processed / f"vectores_{embedder.model_name.split('/')[-1]}_{digest}.npy"
-    vectors = np.load(cache) if cache.exists() else None
-    retriever = Retriever(articles, embedder=embedder, vectors=vectors)
-    if vectors is None:
-        for old in processed.glob(f"vectores_{embedder.model_name.split('/')[-1]}_*.npy"):
+    cache = processed / f"vectores_{doc_embedder.model_name}_{digest}.npy"
+    if cache.exists():
+        vectors = np.load(cache)
+    else:
+        for old in processed.glob(f"vectores_{doc_embedder.model_name}_*.npy"):
             old.unlink()
-        np.save(cache, retriever._vectors.astype(np.float32))
-    return retriever
+        vectors = doc_embedder.embed_documents([document_text(a) for a in active]).astype(np.float32)
+        np.save(cache, vectors)
+    return Retriever(articles, embedder=query_embedder, vectors=vectors)

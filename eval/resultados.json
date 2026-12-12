@@ -1,0 +1,1295 @@
+{
+  "preguntas": 54,
+  "respondibles": 47,
+  "fuera_de_alcance": 7,
+  "criterio_oracion": 0.5,
+  "recuperacion": [
+    {
+      "configuracion": "BM25",
+      "metricas": {
+        "recall@1": 0.2979,
+        "recall@3": 0.4681,
+        "recall@5": 0.5426,
+        "mrr": 0.4217
+      }
+    },
+    {
+      "configuracion": "BM25 + stemming",
+      "metricas": {
+        "recall@1": 0.2872,
+        "recall@3": 0.4468,
+        "recall@5": 0.5745,
+        "mrr": 0.4159
+      }
+    },
+    {
+      "configuracion": "Embeddings completos (641 MB)",
+      "metricas": {
+        "recall@1": 0.5638,
+        "recall@3": 0.8085,
+        "recall@5": 0.8511,
+        "mrr": 0.7187
+      }
+    },
+    {
+      "configuracion": "Embeddings cuantizados (162 MB)",
+      "metricas": {
+        "recall@1": 0.4149,
+        "recall@3": 0.6383,
+        "recall@5": 0.7234,
+        "mrr": 0.5711
+      }
+    },
+    {
+      "configuracion": "Artículos con el modelo completo, pregunta con el cuantizado (demo)",
+      "metricas": {
+        "recall@1": 0.4787,
+        "recall@3": 0.6915,
+        "recall@5": 0.734,
+        "mrr": 0.6335
+      }
+    },
+    {
+      "configuracion": "Híbrido RRF (BM25 + demo)",
+      "metricas": {
+        "recall@1": 0.4255,
+        "recall@3": 0.6596,
+        "recall@5": 0.7872,
+        "mrr": 0.5942
+      }
+    }
+  ],
+  "demo": "Artículos con el modelo completo, pregunta con el cuantizado (demo)",
+  "respuestas": {
+    "umbral": 0.4582,
+    "metricas": {
+      "articulo_correcto_primero": 0.5106,
+      "articulo_correcto_top3": 0.7234,
+      "oracion_correcta": 0.3617,
+      "oracion_correcta_si_articulo_correcto": 0.8085,
+      "respondibles_respondidas": 0.7872,
+      "fuera_de_alcance_rechazadas": 0.7143
+    },
+    "conteos": {
+      "acierto": 14,
+      "articulo_en_top3": 15,
+      "fallo": 8,
+      "dijo_no_encontrar": 10,
+      "rechazo_correcto": 5,
+      "respondio_fuera_de_alcance": 2
+    },
+    "detalle": [
+      {
+        "id": "q01",
+        "pregunta": "Despedí a un empleado sin motivo después de su período de prueba, ¿cómo se calcula lo que le debo por antigüedad?",
+        "tema": "despido",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 245"
+        ],
+        "cita_esperada": "una indemnización equivalente a un (1) mes de sueldo por cada año de servicio o fracción mayor de tres (3) meses",
+        "recuperados": [
+          "LCT art. 245",
+          "LCT art. 18",
+          "LCT art. 213"
+        ],
+        "puntaje": 0.5015,
+        "oracion": "En los casos de despido dispuesto por el empleador sin justa causa, habiendo o no mediado preaviso y luego de transcurrido el período de prueba, se deberá abonar al trabajador una indemnización equivalente a un (1) mes de sueldo por cada año de servicio o fracción mayor de tres (3) meses, tomando como base de cálculo la mejor remuneración mensual, normal y habitual devengada durante el último año o durante el tiempo de prestación de servicios si éste fuera menor.",
+        "articulo_oracion": "LCT art. 245",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q02",
+        "pregunta": "Quiero despedir a alguien con 3 años en la empresa y avisarle con tiempo, ¿cuánta anticipación debo darle?",
+        "tema": "preaviso",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 231"
+        ],
+        "cita_esperada": "por el empleador, de un (1) mes cuando el trabajador tuviese una antigüedad en el empleo que no exceda de cinco (5) años",
+        "recuperados": [
+          "LCT art. 231",
+          "Ley 24.013 art. 115",
+          "Ley 24.013 art. 67"
+        ],
+        "puntaje": 0.5117,
+        "oracion": "b) por el empleador, de un (1) mes cuando el trabajador tuviese una antigüedad en el empleo que no exceda de cinco (5) años y de dos (2) meses cuando fuere superior.",
+        "articulo_oracion": "LCT art. 231",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q03",
+        "pregunta": "Voy a renunciar a mi trabajo, ¿con cuánto tiempo tengo que avisar?",
+        "tema": "preaviso",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 231"
+        ],
+        "cita_esperada": "por el trabajador, de QUINCE (15) días; b) por el empleador, de un (1) mes",
+        "recuperados": [
+          "LCT art. 231",
+          "LCT art. 98",
+          "LCT art. 240"
+        ],
+        "puntaje": 0.5544,
+        "oracion": "El preaviso, cuando las partes no lo fijen en un término mayor, deberá darse con la anticipación siguiente:",
+        "articulo_oracion": "LCT art. 231",
+        "posicion": 1,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": false,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q04",
+        "pregunta": "Despedí a una persona de un día para otro sin avisarle, ¿tengo que pagar algo extra por eso?",
+        "tema": "preaviso",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 232"
+        ],
+        "cita_esperada": "deberá abonar a la otra una indemnización substitutiva equivalente a la remuneración que correspondería al trabajador durante los plazos señalados",
+        "recuperados": [
+          "LCT art. 213",
+          "LCT art. 95",
+          "LCT art. 236"
+        ],
+        "puntaje": 0.3693,
+        "oracion": "Si el empleador despidiese al trabajador durante el plazo de las interrupciones pagas por accidente o enfermedad inculpable, deberá abonar, además de las indemnizaciones por despido injustificado, los salarios correspondientes a todo el tiempo que faltare para el vencimiento de aquélla o a la fecha del alta, según demostración que hiciese el trabajador.",
+        "articulo_oracion": "LCT art. 213",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": false,
+        "resultado": "dijo_no_encontrar"
+      },
+      {
+        "id": "q05",
+        "pregunta": "¿Cuánto dura el período de prueba de un empleado nuevo contratado por tiempo indeterminado?",
+        "tema": "período de prueba",
+        "tipo": "directa",
+        "esperados": [
+          "LCT art. 92 bis"
+        ],
+        "cita_esperada": "se entenderá celebrado a prueba durante los primeros seis (6) meses de vigencia",
+        "recuperados": [
+          "LCT art. 92 bis",
+          "LCT art. 92",
+          "LCT art. 231"
+        ],
+        "puntaje": 0.5577,
+        "oracion": "El contrato de trabajo por tiempo indeterminado se entenderá celebrado a prueba durante los primeros seis (6) meses de vigencia.",
+        "articulo_oracion": "LCT art. 92 bis",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q06",
+        "pregunta": "Si despido a un empleado mientras está en prueba, ¿le debo indemnización?",
+        "tema": "período de prueba",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 92 bis"
+        ],
+        "cita_esperada": "Cualquiera de las partes podrá extinguir la relación durante ese lapso sin expresión de causa, sin derecho a indemnización con motivo a la extinción",
+        "recuperados": [
+          "LCT art. 213",
+          "LCT art. 224",
+          "LCT art. 246"
+        ],
+        "puntaje": 0.5803,
+        "oracion": "Si el empleador despidiese al trabajador durante el plazo de las interrupciones pagas por accidente o enfermedad inculpable, deberá abonar, además de las indemnizaciones por despido injustificado, los salarios correspondientes a todo el tiempo que faltare para el vencimiento de aquélla o a la fecha del alta, según demostración que hiciese el trabajador.",
+        "articulo_oracion": "LCT art. 213",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": false,
+        "encontrado": true,
+        "resultado": "fallo"
+      },
+      {
+        "id": "q07",
+        "pregunta": "Un empleado se fue y quiero volver a contratarlo con un nuevo período de prueba, ¿se puede?",
+        "tema": "período de prueba",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 92 bis"
+        ],
+        "cita_esperada": "Un empleador no puede contratar a un mismo trabajador, más de una vez, utilizando el período de prueba",
+        "recuperados": [
+          "Ley 24.013 art. 69",
+          "LCT art. 215",
+          "LCT art. 184"
+        ],
+        "puntaje": 0.5436,
+        "oracion": "Si al reincorporarse el trabajador reemplazado, el trabajador contratado bajo esta modalidad continuare prestando servicios, el contrato se convertirá en uno por tiempo indeterminado.",
+        "articulo_oracion": "Ley 24.013 art. 69",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "fallo"
+      },
+      {
+        "id": "q08",
+        "pregunta": "Llevo 7 años trabajando en la misma empresa, ¿cuántos días de vacaciones me corresponden?",
+        "tema": "vacaciones",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 150"
+        ],
+        "cita_esperada": "De veintiún (21) días corridos cuando siendo la antigüedad mayor de cinco (5) años no exceda de diez (10)",
+        "recuperados": [
+          "LCT art. 150",
+          "LCT art. 154",
+          "LCT art. 155"
+        ],
+        "puntaje": 0.5302,
+        "oracion": "Para determinar la extensión de las vacaciones atendiendo a la antigüedad en el empleo, se computará como tal aquélla que tendría el trabajador al 31 de diciembre del año que correspondan las mismas.",
+        "articulo_oracion": "LCT art. 150",
+        "posicion": 1,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": false,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q09",
+        "pregunta": "¿Con cuánto tiempo de aviso me tiene que comunicar mi jefe la fecha de mis vacaciones?",
+        "tema": "vacaciones",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 154"
+        ],
+        "cita_esperada": "La fecha de inicio de las vacaciones deberá ser notificada por escrito al trabajador con una antelación no menor a treinta (30) días",
+        "recuperados": [
+          "LCT art. 157",
+          "LCT art. 154",
+          "Ley 24.013 art. 67"
+        ],
+        "puntaje": 0.5654,
+        "oracion": "Si vencido el plazo para efectuar la comunicación al trabajador de la fecha de comienzo de sus vacaciones, el empleador no la hubiere practicado, aquél hará uso de ese derecho previa notificación fehaciente de ello, de modo que aquéllas concluyan antes del 31 de mayo.",
+        "articulo_oracion": "LCT art. 157",
+        "posicion": 2,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q10",
+        "pregunta": "¿Puedo pedirle a mi empleador que me pague las vacaciones en plata en vez de tomarlas?",
+        "tema": "vacaciones",
+        "tipo": "multiarticulo",
+        "esperados": [
+          "LCT art. 162",
+          "LCT art. 156"
+        ],
+        "cita_esperada": "Las vacaciones previstas en este título no son compensables en dinero, salvo lo dispuesto en el artículo 156 de esta ley",
+        "recuperados": [
+          "LCT art. 162",
+          "LCT art. 141",
+          "LCT art. 157"
+        ],
+        "puntaje": 0.3875,
+        "oracion": "Las vacaciones previstas en este título no son compensables en dinero, salvo lo dispuesto en el artículo 156 de esta ley.",
+        "articulo_oracion": "LCT art. 162",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": false,
+        "resultado": "dijo_no_encontrar"
+      },
+      {
+        "id": "q11",
+        "pregunta": "Gano un sueldo mensual, ¿cómo se calcula lo que cobro por cada día de vacaciones?",
+        "tema": "vacaciones",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 155"
+        ],
+        "cita_esperada": "dividiendo por veinticinco (25) el importe del sueldo que perciba en el momento de su otorgamiento",
+        "recuperados": [
+          "LCT art. 155",
+          "LCT art. 169",
+          "LCT art. 166"
+        ],
+        "puntaje": 0.5279,
+        "oracion": "El trabajador percibirá retribución durante el período de vacaciones, la que se determinará de la siguiente manera:",
+        "articulo_oracion": "LCT art. 155",
+        "posicion": 1,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": false,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q12",
+        "pregunta": "Me voy de la empresa en agosto y no tomé vacaciones este año, ¿me corresponde algo?",
+        "tema": "vacaciones",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 156"
+        ],
+        "cita_esperada": "una indemnización equivalente al salario correspondiente al período de descanso proporcional a la fracción del año trabajada",
+        "recuperados": [
+          "LCT art. 154",
+          "LCT art. 157",
+          "LCT art. 170"
+        ],
+        "puntaje": 0.4727,
+        "oracion": "La fecha de inicio de las vacaciones deberá ser notificada por escrito al trabajador con una antelación no menor a treinta (30) días, sin perjuicio de que las Convenciones Colectivas de Trabajo puedan establecer sistemas diferentes, conforme a las particularidades de cada actividad.",
+        "articulo_oracion": "LCT art. 154",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "fallo"
+      },
+      {
+        "id": "q13",
+        "pregunta": "Entré en octubre y a fin de año no completé el tiempo mínimo, ¿tengo derecho a algún descanso?",
+        "tema": "vacaciones",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 153"
+        ],
+        "cita_esperada": "en proporción de un (1) día de descanso por cada veinte (20) días de trabajo efectivo",
+        "recuperados": [
+          "LCT art. 150",
+          "LCT art. 153",
+          "LCT art. 208"
+        ],
+        "puntaje": 0.4905,
+        "oracion": "El trabajador gozará de un período mínimo y continuado de descanso anual remunerado por los siguientes plazos:",
+        "articulo_oracion": "LCT art. 150",
+        "posicion": 2,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q14",
+        "pregunta": "¿Cuántas horas por día y por semana se puede trabajar como máximo?",
+        "tema": "jornada",
+        "tipo": "parafraseada",
+        "esperados": [
+          "Ley 11.544 art. 1"
+        ],
+        "cita_esperada": "La duración del trabajo no podrá exceder de ocho horas diarias o cuarenta y ocho horas semanales",
+        "recuperados": [
+          "Ley 11.544 art. 1",
+          "LCT art. 190",
+          "Ley 11.544 art. 2"
+        ],
+        "puntaje": 0.5222,
+        "oracion": "La duración del trabajo no podrá exceder de ocho horas diarias o cuarenta y ocho horas semanales para toda persona ocupada por cuenta ajena en explotaciones públicas o privadas, aunque no persigan fines de lucro.",
+        "articulo_oracion": "Ley 11.544 art. 1",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q15",
+        "pregunta": "¿Hasta cuántas horas puede durar una jornada de noche?",
+        "tema": "jornada",
+        "tipo": "parafraseada",
+        "esperados": [
+          "Ley 11.544 art. 2"
+        ],
+        "cita_esperada": "La jornada de trabajo nocturno no podrá exceder de siete horas, entendiéndose como tal la comprendida entre las veintiuna y las seis horas",
+        "recuperados": [
+          "Ley 11.544 art. 2",
+          "LCT art. 190",
+          "LCT art. 200"
+        ],
+        "puntaje": 0.5867,
+        "oracion": "La jornada de trabajo nocturno no podrá exceder de siete horas, entendiéndose como tal la comprendida entre las veintiuna y las seis horas.",
+        "articulo_oracion": "Ley 11.544 art. 2",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q16",
+        "pregunta": "¿Cuánto más tengo que pagar las horas extra un día de semana y un domingo?",
+        "tema": "horas extra",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 201"
+        ],
+        "cita_esperada": "un recargo del cincuenta por ciento (50%) calculado sobre el salario habitual, si se tratare del días comunes, y del ciento por ciento (100%) en días sábado después de las trece (13) horas, domingo y feriados",
+        "recuperados": [
+          "LCT art. 166",
+          "LCT art. 201",
+          "Ley 11.544 art. 5"
+        ],
+        "puntaje": 0.548,
+        "oracion": "En dichos días los trabajadores que no gozaren de la remuneración respectiva percibirán el salario correspondiente a los mismos, aún cuando coincidan en domingo.",
+        "articulo_oracion": "LCT art. 166",
+        "posicion": 2,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q17",
+        "pregunta": "Mi jefe me exige quedarme todos los días más tarde, ¿estoy obligado a hacer horas extra?",
+        "tema": "horas extra",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 203"
+        ],
+        "cita_esperada": "El trabajador no estará obligado a prestar servicios en horas suplementarias, salvo casos de peligro o accidente ocurrido o inminente de fuerza mayor",
+        "recuperados": [
+          "LCT art. 201",
+          "Ley 11.544 art. 5",
+          "LCT art. 207"
+        ],
+        "puntaje": 0.5112,
+        "oracion": "El empleador deberá abonar al trabajador que prestare servicios en horas suplementarias, medie o no autorización del organismo administrativo competente, un recargo del cincuenta por ciento (50%) calculado sobre el salario habitual, si se tratare del días comunes, y del ciento por ciento (100%) en días sábado después de las trece (13) horas, domingo y feriados.",
+        "articulo_oracion": "LCT art. 201",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "fallo"
+      },
+      {
+        "id": "q18",
+        "pregunta": "¿Desde qué hora del sábado queda prohibido hacer trabajar a los empleados?",
+        "tema": "jornada",
+        "tipo": "directa",
+        "esperados": [
+          "LCT art. 204"
+        ],
+        "cita_esperada": "Queda prohibida la ocupación del trabajador desde las trece (13) horas del día sábado hasta las veinticuatro (24) horas del día siguiente",
+        "recuperados": [
+          "LCT art. 204",
+          "LCT art. 190",
+          "Ley 24.013 art. 104"
+        ],
+        "puntaje": 0.6305,
+        "oracion": "Queda prohibida la ocupación del trabajador desde las trece (13) horas del día sábado hasta las veinticuatro (24) horas del día siguiente, salvo en los casos de excepción previstos en el artículo precedente y los que las leyes o reglamentaciones prevean, en cuyo caso el trabajador gozará de un descanso compensatorio de la misma duración, en la forma y oportunidad que fijen esas disposiciones atendiendo a la estacionalidad de la producción u otras características especiales.",
+        "articulo_oracion": "LCT art. 204",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q19",
+        "pregunta": "Estoy embarazada, ¿cuántos días de licencia tengo antes y después del parto?",
+        "tema": "maternidad",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 177"
+        ],
+        "cita_esperada": "durante los cuarenta y cinco (45) días anteriores al parto y hasta cuarenta y cinco (45) días después del mismo",
+        "recuperados": [
+          "LCT art. 177",
+          "LCT art. 178",
+          "LCT art. 158"
+        ],
+        "puntaje": 0.5889,
+        "oracion": "Sin embargo, la persona interesada podrá optar por que se le reduzca la licencia anterior al parto, que en tal caso no podrá ser inferior a diez (10) días; el resto del período total de licencia se acumulará al período de descanso posterior al parto.",
+        "articulo_oracion": "LCT art. 177",
+        "posicion": 1,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": false,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q20",
+        "pregunta": "Me despidieron a los tres meses de haber tenido a mi bebé, ¿se presume que fue por la maternidad y qué me corresponde?",
+        "tema": "maternidad",
+        "tipo": "multiarticulo",
+        "esperados": [
+          "LCT art. 178",
+          "LCT art. 182"
+        ],
+        "cita_esperada": "que el despido de la mujer trabajadora obedece a razones de maternidad o embarazo cuando fuese dispuesto dentro del plazo de siete y medio (7 y 1/2) meses",
+        "recuperados": [
+          "LCT art. 178",
+          "LCT art. 177",
+          "LCT art. 183"
+        ],
+        "puntaje": 0.5458,
+        "oracion": "Se presume, salvo prueba en contrario, que el despido de la mujer trabajadora obedece a razones de maternidad o embarazo cuando fuese dispuesto dentro del plazo de siete y medio (7 y 1/2) meses anteriores o posteriores a la fecha del parto, siempre y cuando la mujer haya cumplido con su obligación de notificar y acreditar en forma el hecho del embarazo así, en su caso, el del nacimiento.",
+        "articulo_oracion": "LCT art. 178",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q21",
+        "pregunta": "Acabo de volver de la licencia por maternidad, ¿tengo algún permiso para dar de mamar durante la jornada?",
+        "tema": "maternidad",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 179"
+        ],
+        "cita_esperada": "dos (2) descansos de media hora para amamantar a su hijo, en el transcurso de la jornada de trabajo, y por un período no superior a un (1) año",
+        "recuperados": [
+          "LCT art. 177",
+          "LCT art. 179",
+          "LCT art. 237"
+        ],
+        "puntaje": 0.5442,
+        "oracion": "Sin embargo, la persona interesada podrá optar por que se le reduzca la licencia anterior al parto, que en tal caso no podrá ser inferior a diez (10) días; el resto del período total de licencia se acumulará al período de descanso posterior al parto.",
+        "articulo_oracion": "LCT art. 177",
+        "posicion": 2,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q22",
+        "pregunta": "Me nació un hijo, ¿cuántos días de licencia me corresponden?",
+        "tema": "licencias",
+        "tipo": "directa",
+        "esperados": [
+          "LCT art. 158"
+        ],
+        "cita_esperada": "Por nacimiento de hijo, dos (2) días corridos",
+        "recuperados": [
+          "LCT art. 158",
+          "LCT art. 177",
+          "LCT art. 194"
+        ],
+        "puntaje": 0.5506,
+        "oracion": "a) Por nacimiento de hijo, dos (2) días corridos.",
+        "articulo_oracion": "LCT art. 158",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q23",
+        "pregunta": "Me enfermé y mi antigüedad es de dos años, ¿cuánto tiempo me tienen que seguir pagando el sueldo?",
+        "tema": "enfermedad",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 208"
+        ],
+        "cita_esperada": "durante un período de tres (3) meses, si su antigüedad en el servicio fuere menor de cinco (5) años, y de seis (6) meses si fuera mayor",
+        "recuperados": [
+          "LCT art. 208",
+          "LCT art. 248",
+          "Ley 24.013 art. 115"
+        ],
+        "puntaje": 0.5937,
+        "oracion": "Cada accidente o enfermedad inculpable que impida la prestación del servicio no afectará el derecho del trabajador a percibir su remuneración durante un período de tres (3) meses, si su antigüedad en el servicio fuere menor de cinco (5) años, y de seis (6) meses si fuera mayor.",
+        "articulo_oracion": "LCT art. 208",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q24",
+        "pregunta": "Amanecí enfermo y no puedo ir a trabajar, ¿cuándo tengo que avisarle a la empresa?",
+        "tema": "enfermedad",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 209"
+        ],
+        "cita_esperada": "en el transcurso de la primera jornada de trabajo respecto de la cual estuviere imposibilitado de concurrir, deberá dar aviso de la enfermedad o accidente y del lugar en que se encuentra",
+        "recuperados": [
+          "LCT art. 209",
+          "LCT art. 208",
+          "LCT art. 213"
+        ],
+        "puntaje": 0.5425,
+        "oracion": "El trabajador, en el transcurso de la primera jornada de trabajo respecto de la cual estuviere imposibilitado de concurrir, deberá dar aviso de la enfermedad o accidente y del lugar en que se encuentra, salvo casos de fuerza mayor.",
+        "articulo_oracion": "LCT art. 209",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q25",
+        "pregunta": "Un empleado está con certificado médico por una enfermedad y quiero despedirlo, ¿qué debo pagarle?",
+        "tema": "enfermedad",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 213"
+        ],
+        "cita_esperada": "deberá abonar, además de las indemnizaciones por despido injustificado, los salarios correspondientes a todo el tiempo que faltare para el vencimiento de aquélla o a la fecha del alta",
+        "recuperados": [
+          "LCT art. 213",
+          "LCT art. 208",
+          "LCT art. 254"
+        ],
+        "puntaje": 0.5129,
+        "oracion": "Si el empleador despidiese al trabajador durante el plazo de las interrupciones pagas por accidente o enfermedad inculpable, deberá abonar, además de las indemnizaciones por despido injustificado, los salarios correspondientes a todo el tiempo que faltare para el vencimiento de aquélla o a la fecha del alta, según demostración que hiciese el trabajador.",
+        "articulo_oracion": "LCT art. 213",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q26",
+        "pregunta": "Terminó el plazo de cobro por enfermedad y el empleado todavía no puede volver, ¿tengo que mantenerle el puesto?",
+        "tema": "enfermedad",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 211"
+        ],
+        "cita_esperada": "el empleador deberá conservárselo durante el plazo de un (1) año contado desde el vencimiento de aquéllos",
+        "recuperados": [
+          "LCT art. 208",
+          "LCT art. 211",
+          "LCT art. 212"
+        ],
+        "puntaje": 0.5753,
+        "oracion": "Cada accidente o enfermedad inculpable que impida la prestación del servicio no afectará el derecho del trabajador a percibir su remuneración durante un período de tres (3) meses, si su antigüedad en el servicio fuere menor de cinco (5) años, y de seis (6) meses si fuera mayor.",
+        "articulo_oracion": "LCT art. 208",
+        "posicion": 2,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q27",
+        "pregunta": "¿Cómo tengo que presentar mi renuncia para que sea válida?",
+        "tema": "renuncia",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 240"
+        ],
+        "cita_esperada": "deberá formalizarse, como requisito para su validez, mediante despacho telegráfico en formato físico o digital cursado por el trabajador a su empleador",
+        "recuperados": [
+          "Ley 24.013 art. 115",
+          "LCT art. 240",
+          "Ley 24.013 art. 121"
+        ],
+        "puntaje": 0.4582,
+        "oracion": "La solicitud de la prestación deberá presentarse dentro del plazo de 90 días a partir del cese de la relación laboral.",
+        "articulo_oracion": "Ley 24.013 art. 115",
+        "posicion": 2,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q28",
+        "pregunta": "Voy a despedir a un empleado por una falta grave, ¿cómo debo comunicárselo y puedo cambiar el motivo después?",
+        "tema": "despido",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 243"
+        ],
+        "cita_esperada": "deberán comunicarse por escrito, con expresión suficientemente clara de los motivos en que se funda la ruptura del contrato",
+        "recuperados": [
+          "LCT art. 243",
+          "LCT art. 246",
+          "LCT art. 213"
+        ],
+        "puntaje": 0.5545,
+        "oracion": "El despido por justa causa dispuesto por el empleador como la denuncia del contrato de trabajo fundada en justa causa que hiciera el trabajador, deberán comunicarse por escrito, con expresión suficientemente clara de los motivos en que se funda la ruptura del contrato.",
+        "articulo_oracion": "LCT art. 243",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q29",
+        "pregunta": "Un empleado dejó de venir hace una semana sin avisar, ¿puedo considerar que abandonó el trabajo?",
+        "tema": "despido",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 244"
+        ],
+        "cita_esperada": "sólo se configurará previa constitución en mora, mediante intimación hecha en forma fehaciente a que se reintegre al trabajo",
+        "recuperados": [
+          "Ley 24.013 art. 69",
+          "LCT art. 98",
+          "Ley 24.013 art. 115"
+        ],
+        "puntaje": 0.4847,
+        "oracion": "Si al reincorporarse el trabajador reemplazado, el trabajador contratado bajo esta modalidad continuare prestando servicios, el contrato se convertirá en uno por tiempo indeterminado.",
+        "articulo_oracion": "Ley 24.013 art. 69",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "fallo"
+      },
+      {
+        "id": "q30",
+        "pregunta": "Mi empleador no me paga bien y decidí darme por despedido, ¿qué indemnizaciones me corresponden?",
+        "tema": "despido",
+        "tipo": "multiarticulo",
+        "esperados": [
+          "LCT art. 246",
+          "LCT art. 245"
+        ],
+        "cita_esperada": "tendrá derecho a las indemnizaciones previstas en los artículos 232, 233 y 245",
+        "recuperados": [
+          "LCT art. 213",
+          "LCT art. 246",
+          "LCT art. 245"
+        ],
+        "puntaje": 0.4786,
+        "oracion": "Si el empleador despidiese al trabajador durante el plazo de las interrupciones pagas por accidente o enfermedad inculpable, deberá abonar, además de las indemnizaciones por despido injustificado, los salarios correspondientes a todo el tiempo que faltare para el vencimiento de aquélla o a la fecha del alta, según demostración que hiciese el trabajador.",
+        "articulo_oracion": "LCT art. 213",
+        "posicion": 2,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q31",
+        "pregunta": "Creo que me despidieron por mi orientación sexual, ¿hay una indemnización mayor?",
+        "tema": "despido discriminatorio",
+        "tipo": "multiarticulo",
+        "esperados": [
+          "LCT art. 245 bis",
+          "LCT art. 245"
+        ],
+        "cita_esperada": "una indemnización agravada especial que ascenderá a un monto equivalente al cincuenta por ciento (50%) de la establecida por el artículo 245",
+        "recuperados": [
+          "LCT art. 245 bis",
+          "LCT art. 246",
+          "LCT art. 95"
+        ],
+        "puntaje": 0.4541,
+        "oracion": "Será considerado despido por un acto de discriminación aquel originado por motivos de raza o etnia, religión, nacionalidad, ideología, opinión política o gremial, sexo o género, orientación sexual, posición económica, caracteres físicos o discapacidad.",
+        "articulo_oracion": "LCT art. 245 bis",
+        "posicion": 1,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": false,
+        "encontrado": false,
+        "resultado": "dijo_no_encontrar"
+      },
+      {
+        "id": "q32",
+        "pregunta": "¿Mi empleador puede tratar distinto a los trabajadores por su religión o su nacionalidad?",
+        "tema": "discriminación",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 17"
+        ],
+        "cita_esperada": "se prohibe cualquier tipo de discriminación entre los trabajadores por motivo de sexo, raza, nacionalidad, religiosos, políticos, gremiales o de edad",
+        "recuperados": [
+          "LCT art. 81",
+          "LCT art. 172",
+          "LCT art. 17"
+        ],
+        "puntaje": 0.5163,
+        "oracion": "El empleador debe dispensar a todos los trabajadores igual trato en identidad de situaciones.",
+        "articulo_oracion": "LCT art. 81",
+        "posicion": 3,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q33",
+        "pregunta": "Tuve que despedir gente porque se cayeron las ventas y no tengo trabajo para todos, ¿pago la indemnización completa?",
+        "tema": "indemnizaciones",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 247"
+        ],
+        "cita_esperada": "tendrá derecho a percibir una indemnización equivalente a la mitad de la prevista en el artículo 245 de esta ley",
+        "recuperados": [
+          "LCT art. 213",
+          "LCT art. 123",
+          "LCT art. 156"
+        ],
+        "puntaje": 0.4437,
+        "oracion": "Si el empleador despidiese al trabajador durante el plazo de las interrupciones pagas por accidente o enfermedad inculpable, deberá abonar, además de las indemnizaciones por despido injustificado, los salarios correspondientes a todo el tiempo que faltare para el vencimiento de aquélla o a la fecha del alta, según demostración que hiciese el trabajador.",
+        "articulo_oracion": "LCT art. 213",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": false,
+        "resultado": "dijo_no_encontrar"
+      },
+      {
+        "id": "q34",
+        "pregunta": "Gana mucho más que el promedio de su convenio, ¿hay un tope para calcular su indemnización por despido?",
+        "tema": "indemnizaciones",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 245"
+        ],
+        "cita_esperada": "Dicha base salarial no podrá exceder el equivalente a tres (3) veces el importe del salario mensual promedio de las remuneraciones previstas en el Convenio Colectivo de Trabajo aplicable",
+        "recuperados": [
+          "LCT art. 245",
+          "Ley 24.013 art. 153",
+          "LCT art. 123"
+        ],
+        "puntaje": 0.5518,
+        "oracion": "En los casos de despido dispuesto por el empleador sin justa causa, habiendo o no mediado preaviso y luego de transcurrido el período de prueba, se deberá abonar al trabajador una indemnización equivalente a un (1) mes de sueldo por cada año de servicio o fracción mayor de tres (3) meses, tomando como base de cálculo la mejor remuneración mensual, normal y habitual devengada durante el último año o durante el tiempo de prestación de servicios si éste fuera menor.",
+        "articulo_oracion": "LCT art. 245",
+        "posicion": 1,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": false,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q35",
+        "pregunta": "¿En qué fechas hay que pagar el aguinaldo?",
+        "tema": "aguinaldo",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 122"
+        ],
+        "cita_esperada": "será abonado en dos (2) cuotas: la primera de ellas con vencimiento el 30 de junio y la segunda con vencimiento el 18 de diciembre de cada año",
+        "recuperados": [
+          "LCT art. 166",
+          "LCT art. 126",
+          "LCT art. 155"
+        ],
+        "puntaje": 0.4306,
+        "oracion": "En dichos días los trabajadores que no gozaren de la remuneración respectiva percibirán el salario correspondiente a los mismos, aún cuando coincidan en domingo.",
+        "articulo_oracion": "LCT art. 166",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": false,
+        "resultado": "dijo_no_encontrar"
+      },
+      {
+        "id": "q36",
+        "pregunta": "Renuncié en mayo, ¿me corresponde cobrar aguinaldo por lo trabajado ese semestre?",
+        "tema": "aguinaldo",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 123"
+        ],
+        "cita_esperada": "la doceava parte de las remuneraciones devengadas en la fracción del semestre trabajado, hasta el momento de dejar el servicio",
+        "recuperados": [
+          "Ley 24.013 art. 155",
+          "LCT art. 208",
+          "LCT art. 255"
+        ],
+        "puntaje": 0.4839,
+        "oracion": "Artículo 76: inciso a): Un mes de sueldo por cada año de servicio o fracción mayor de tres meses, tomando como base la mejor remuneración mensual normal y habitual percibida durante el último año o durante el plazo de prestación de servicios si éste fuera menor.",
+        "articulo_oracion": "Ley 24.013 art. 155",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "fallo"
+      },
+      {
+        "id": "q37",
+        "pregunta": "¿Hasta qué día tengo que pagar el sueldo mensual de mis empleados?",
+        "tema": "remuneración",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 128"
+        ],
+        "cita_esperada": "cuatro (4) días hábiles para la remuneración mensual o quincenal y tres (3) días hábiles para la semanal",
+        "recuperados": [
+          "LCT art. 129",
+          "LCT art. 126",
+          "LCT art. 168"
+        ],
+        "puntaje": 0.5182,
+        "oracion": "El pago deberá efectuarse en los días y horas previamente señalados por el empleador.",
+        "articulo_oracion": "LCT art. 129",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "fallo"
+      },
+      {
+        "id": "q38",
+        "pregunta": "¿Puedo pagarle el sueldo a un empleado en efectivo?",
+        "tema": "remuneración",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 124"
+        ],
+        "cita_esperada": "únicamente mediante la acreditación en cuenta abierta a su nombre en entidad bancaria o en institución de ahorro oficial",
+        "recuperados": [
+          "LCT art. 130",
+          "LCT art. 138",
+          "LCT art. 74"
+        ],
+        "puntaje": 0.4151,
+        "oracion": "El empleador podrá efectuar adelantos de remuneraciones al trabajador hasta un cincuenta (50) por ciento de las mismas, correspondientes a no más de un período de pago.",
+        "articulo_oracion": "LCT art. 130",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": false,
+        "resultado": "dijo_no_encontrar"
+      },
+      {
+        "id": "q39",
+        "pregunta": "¿Qué datos mínimos tiene que traer el recibo de sueldo?",
+        "tema": "remuneración",
+        "tipo": "directa",
+        "esperados": [
+          "LCT art. 140"
+        ],
+        "cita_esperada": "El recibo de pago deberá necesariamente contener, como mínimo, las siguientes enunciaciones: a. Nombre íntegro o razón social del empleador, su domicilio y su Clave Única de Identificación Tributaria (CUIT)",
+        "recuperados": [
+          "LCT art. 140",
+          "Ley 24.013 art. 7",
+          "LCT art. 138"
+        ],
+        "puntaje": 0.5449,
+        "oracion": "El recibo de pago deberá necesariamente contener, como mínimo, las siguientes enunciaciones:",
+        "articulo_oracion": "LCT art. 140",
+        "posicion": 1,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": false,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q40",
+        "pregunta": "¿Por cuánto tiempo debo guardar los recibos de sueldo?",
+        "tema": "remuneración",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 143"
+        ],
+        "cita_esperada": "considerando el plazo de prescripción de obligaciones laborales -dos (2) años-, y previsionales -diez (10) años-",
+        "recuperados": [
+          "LCT art. 143",
+          "LCT art. 52",
+          "Ley 24.013 art. 7"
+        ],
+        "puntaje": 0.581,
+        "oracion": "El empleador deberá conservar los recibos y otras constancias de pago a fin de acreditar sus obligaciones considerando el plazo de prescripción de obligaciones laborales -dos (2) años-, y previsionales -diez (10) años-.",
+        "articulo_oracion": "LCT art. 143",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q41",
+        "pregunta": "¿Ante qué organismo tengo que dar de alta a un empleado nuevo?",
+        "tema": "registro",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 52"
+        ],
+        "cita_esperada": "Los empleadores deberán registrar a los trabajadores ante la Agencia de Recaudación y Control Aduanero (ARCA)",
+        "recuperados": [
+          "Ley 24.013 art. 120",
+          "Ley 24.013 art. 121",
+          "Ley 24.013 art. 7 ter"
+        ],
+        "puntaje": 0.4542,
+        "oracion": "Los empleadores están obligados a:",
+        "articulo_oracion": "Ley 24.013 art. 120",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": false,
+        "resultado": "dijo_no_encontrar"
+      },
+      {
+        "id": "q42",
+        "pregunta": "Tengo una pyme chica con ocho empleados, ¿hay algún sistema más simple para hacer los recibos y registrar al personal?",
+        "tema": "registro",
+        "tipo": "parafraseada",
+        "esperados": [
+          "Ley 24.013 art. 7"
+        ],
+        "cita_esperada": "La autoridad de aplicación asegurará un mecanismo ágil, simplificado y diferenciado para la confección de los recibos de sueldo en el sistema de registración, especialmente para las empresas de hasta doce (12) trabajadores inclusive",
+        "recuperados": [
+          "Ley 24.013 art. 7",
+          "Ley 24.013 art. 91",
+          "Ley 24.013 art. 19"
+        ],
+        "puntaje": 0.3317,
+        "oracion": "La autoridad de aplicación asegurará un mecanismo ágil, simplificado y diferenciado para la confección de los recibos de sueldo en el sistema de registración, especialmente para las empresas de hasta doce (12) trabajadores inclusive.",
+        "articulo_oracion": "Ley 24.013 art. 7",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": false,
+        "resultado": "dijo_no_encontrar"
+      },
+      {
+        "id": "q43",
+        "pregunta": "Trabajo en negro o con una fecha de ingreso falsa, ¿qué puedo hacer y en qué momento?",
+        "tema": "registro",
+        "tipo": "parafraseada",
+        "esperados": [
+          "Ley 24.013 art. 7 ter"
+        ],
+        "cita_esperada": "los aspectos que configuren irregular la registración del contrato de trabajo: falta de inscripción, la real fecha de ingreso y/o el monto total de la remuneración",
+        "recuperados": [
+          "LCT art. 129",
+          "Ley 24.013 art. 7 ter",
+          "Ley 24.013 art. 121"
+        ],
+        "puntaje": 0.4318,
+        "oracion": "Si el día de pago coincidiera con un día en que no desarrolla actividad la empleadora, por tratarse de días sábado, domingo, feriado o no laborable, el pago se efectuará el día hábil inmediato posterior, dentro de las horas prefijadas.",
+        "articulo_oracion": "LCT art. 129",
+        "posicion": 2,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": false,
+        "encontrado": false,
+        "resultado": "dijo_no_encontrar"
+      },
+      {
+        "id": "q44",
+        "pregunta": "Terminó la relación laboral, ¿en qué plazo me tienen que dar el certificado de trabajo?",
+        "tema": "certificados",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 80"
+        ],
+        "cita_esperada": "Dentro del plazo de cuarenta y cinco (45) días hábiles desde la extinción del contrato de trabajo, el empleador deberá entregar al trabajador los certificados",
+        "recuperados": [
+          "LCT art. 80",
+          "Ley 24.013 art. 115",
+          "LCT art. 211"
+        ],
+        "puntaje": 0.668,
+        "oracion": "Dentro del plazo de cuarenta y cinco (45) días hábiles desde la extinción del contrato de trabajo, el empleador deberá entregar al trabajador los certificados en los que consten los datos relativos a la relación laboral, la función desempeñada, las capacitaciones realizadas y la constancia del ingreso de los aportes y contribuciones al Sistema de Seguridad Social.",
+        "articulo_oracion": "LCT art. 80",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "acierto"
+      },
+      {
+        "id": "q45",
+        "pregunta": "Quiero contratar a alguien por un plazo determinado, ¿hasta cuánto tiempo puede durar ese contrato?",
+        "tema": "modalidades de contratación",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 93"
+        ],
+        "cita_esperada": "no pudiendo celebrarse por más de cinco (5) años",
+        "recuperados": [
+          "Ley 24.013 art. 72",
+          "LCT art. 93",
+          "LCT art. 91"
+        ],
+        "puntaje": 0.6068,
+        "oracion": "b) la duración de la causa que diera origen a estos contratos no podrá exceder de seis meses por año y hasta un máximo de un año en un período de tres años.",
+        "articulo_oracion": "Ley 24.013 art. 72",
+        "posicion": 2,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "articulo_en_top3"
+      },
+      {
+        "id": "q46",
+        "pregunta": "Contraté a una persona eventual para una obra, ¿tengo que avisarle antes de que termine?",
+        "tema": "modalidades de contratación",
+        "tipo": "parafraseada",
+        "esperados": [
+          "Ley 24.013 art. 73"
+        ],
+        "cita_esperada": "El empleador no tiene el deber de preavisar la finalización del contrato",
+        "recuperados": [
+          "Ley 24.013 art. 67",
+          "Ley 24.013 art. 69",
+          "LCT art. 94"
+        ],
+        "puntaje": 0.4791,
+        "oracion": "Contrato de trabajo eventual",
+        "articulo_oracion": "Ley 24.013 art. 67",
+        "posicion": null,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": true,
+        "resultado": "fallo"
+      },
+      {
+        "id": "q47",
+        "pregunta": "Mi empleador me cambió las tareas y el horario sin consultarme, ¿puede hacerlo?",
+        "tema": "modificación de condiciones",
+        "tipo": "parafraseada",
+        "esperados": [
+          "LCT art. 66"
+        ],
+        "cita_esperada": "en tanto esos cambios no alteren modalidades esenciales del contrato, ni causen perjuicio material al trabajador",
+        "recuperados": [
+          "LCT art. 66",
+          "Ley 24.013 art. 67",
+          "Ley 24.013 art. 69"
+        ],
+        "puntaje": 0.4391,
+        "oracion": "El empleador está facultado para introducir todos aquellos cambios relativos a la forma y modalidades de la prestación del trabajo, en tanto esos cambios no alteren modalidades esenciales del contrato, ni causen perjuicio material al trabajador.",
+        "articulo_oracion": "LCT art. 66",
+        "posicion": 1,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
+        "encontrado": false,
+        "resultado": "dijo_no_encontrar"
+      },
+      {
+        "id": "q48",
+        "pregunta": "¿Cuál es el monto actual del salario mínimo, vital y móvil?",
+        "tema": "salario mínimo",
+        "tipo": "fuera_de_alcance",
+        "esperados": [],
+        "cita_esperada": null,
+        "recuperados": [
+          "Ley 24.013 art. 139",
+          "LCT art. 118",
+          "Ley 24.013 art. 138"
+        ],
+        "puntaje": 0.6491,
+        "oracion": "El salario mínimo, vital y móvil garantizado por el artículo 14 bis de la Constitución Nacional y previsto por el artículo 116 de la Ley de Contrato de Trabajo (t.o. 1976) será determinado por el Consejo Nacional del Empleo, la Productividad y el Salario Mínimo, Vital y Móvil teniendo en cuenta los datos de la situación socioeconómica, los objetivos del instituto y la razonabilidad de la adecuación entre ambos.",
+        "articulo_oracion": "Ley 24.013 art. 139",
+        "encontrado": true,
+        "resultado": "respondio_fuera_de_alcance"
+      },
+      {
+        "id": "q49",
+        "pregunta": "¿En qué categoría de monotributo tengo que estar si facturo 3 millones de pesos por mes?",
+        "tema": "monotributo",
+        "tipo": "fuera_de_alcance",
+        "esperados": [],
+        "cita_esperada": null,
+        "recuperados": [
+          "Ley 24.013 art. 155",
+          "LCT art. 118",
+          "LCT art. 137"
+        ],
+        "puntaje": 0.3769,
+        "oracion": "Dicha base no podrá exceder de tres veces el importe mensual de la suma que resulta del promedio de todas las remuneraciones fijadas por la Comisión Nacional de Trabajo Agrario y vigentes a la fecha de despido.",
+        "articulo_oracion": "Ley 24.013 art. 155",
+        "encontrado": false,
+        "resultado": "rechazo_correcto"
+      },
+      {
+        "id": "q50",
+        "pregunta": "¿Cuánto cobra por mes un empleado de comercio de categoría maestranza según el convenio colectivo?",
+        "tema": "convenio colectivo",
+        "tipo": "fuera_de_alcance",
+        "esperados": [],
+        "cita_esperada": null,
+        "recuperados": [
+          "Ley 24.013 art. 155",
+          "LCT art. 126",
+          "LCT art. 245"
+        ],
+        "puntaje": 0.4467,
+        "oracion": "Artículo 76: inciso a): Un mes de sueldo por cada año de servicio o fracción mayor de tres meses, tomando como base la mejor remuneración mensual normal y habitual percibida durante el último año o durante el plazo de prestación de servicios si éste fuera menor.",
+        "articulo_oracion": "Ley 24.013 art. 155",
+        "encontrado": false,
+        "resultado": "rechazo_correcto"
+      },
+      {
+        "id": "q51",
+        "pregunta": "¿Debo retener Impuesto a las Ganancias sobre el sueldo de mis empleados?",
+        "tema": "impuestos",
+        "tipo": "fuera_de_alcance",
+        "esperados": [],
+        "cita_esperada": null,
+        "recuperados": [
+          "LCT art. 130",
+          "LCT art. 131",
+          "LCT art. 79"
+        ],
+        "puntaje": 0.393,
+        "oracion": "Los recibos por anticipo o entregas a cuenta de salarios, hechos al trabajador, deberán ajustarse en su forma y contenido a lo que se prevé en los artículos 138, 139 y 140, incisos a), b), g), h) e i) de la presente ley.",
+        "articulo_oracion": "LCT art. 130",
+        "encontrado": false,
+        "resultado": "rechazo_correcto"
+      },
+      {
+        "id": "q52",
+        "pregunta": "¿Qué cubre la ART si un empleado se accidenta yendo al trabajo?",
+        "tema": "riesgos del trabajo",
+        "tipo": "fuera_de_alcance",
+        "esperados": [],
+        "cita_esperada": null,
+        "recuperados": [
+          "LCT art. 209",
+          "LCT art. 170",
+          "LCT art. 213"
+        ],
+        "puntaje": 0.5233,
+        "oracion": "El trabajador, en el transcurso de la primera jornada de trabajo respecto de la cual estuviere imposibilitado de concurrir, deberá dar aviso de la enfermedad o accidente y del lugar en que se encuentra, salvo casos de fuerza mayor.",
+        "articulo_oracion": "LCT art. 209",
+        "encontrado": true,
+        "resultado": "respondio_fuera_de_alcance"
+      },
+      {
+        "id": "q53",
+        "pregunta": "¿Qué alícuota de contribuciones patronales tengo que pagar por cada empleado?",
+        "tema": "seguridad social",
+        "tipo": "fuera_de_alcance",
+        "esperados": [],
+        "cita_esperada": null,
+        "recuperados": [
+          "Ley 24.013 art. 156",
+          "Ley 11.544 art. 5",
+          "LCT art. 201"
+        ],
+        "puntaje": 0.3835,
+        "oracion": "Los aportes y contribuciones establecidas por el título VIII de la presente ley serán exigibles a partir de los sueldos devengados desde el primer día del mes siguiente al de vigencia de la presente ley.",
+        "articulo_oracion": "Ley 24.013 art. 156",
+        "encontrado": false,
+        "resultado": "rechazo_correcto"
+      },
+      {
+        "id": "q54",
+        "pregunta": "¿Cuánto cobra y qué derechos tiene una empleada doméstica que trabaja por horas?",
+        "tema": "servicio doméstico",
+        "tipo": "fuera_de_alcance",
+        "esperados": [],
+        "cita_esperada": null,
+        "recuperados": [
+          "LCT art. 201",
+          "LCT art. 168",
+          "LCT art. 129"
+        ],
+        "puntaje": 0.4552,
+        "oracion": "El empleador deberá abonar al trabajador que prestare servicios en horas suplementarias, medie o no autorización del organismo administrativo competente, un recargo del cincuenta por ciento (50%) calculado sobre el salario habitual, si se tratare del días comunes, y del ciento por ciento (100%) en días sábado después de las trece (13) horas, domingo y feriados.",
+        "articulo_oracion": "LCT art. 201",
+        "encontrado": false,
+        "resultado": "rechazo_correcto"
+      }
+    ]
+  }
+}
