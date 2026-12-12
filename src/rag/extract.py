@@ -1,6 +1,6 @@
 """Extractive answers without an LLM: the closest articles and, in each, the sentence that best answers.
 
-Nothing is generated, so nothing can be invented: every highlighted sentence is literal text of the law.
+Nothing is generated: every highlighted sentence is literal text of the law (it can still be the wrong article).
 When even the closest article scores below the threshold, the answer says it found nothing reliable.
 """
 
