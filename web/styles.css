@@ -79,8 +79,10 @@ tr.demo td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .r-acierto::before, .r-rechazo_correcto::before { background: var(--good); }
 .r-fallo::before, .r-respondio_fuera_de_alcance::before { background: var(--bad); }
 .r-articulo_en_top3::before, .r-dijo_no_encontrar::before { background: var(--accent); }
-.filtro { display: flex; gap: 8px; align-items: center; margin: 8px 0; color: var(--muted); font-size: 0.9rem; }
-.filtro select { background: var(--surface); color: var(--text); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; font: inherit; }
+/* Narrow screens: the label, the select and the count wrap instead of widening the page. */
+.filtro { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; color: var(--muted); font-size: 0.9rem; }
+.filtro select { max-width: 100%; min-width: 0; background: var(--surface); color: var(--text); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; font: inherit; }
+.filtro #f-estado { min-width: 0; overflow-wrap: anywhere; }
 .ids { font: 0.8rem "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
 .ids .ok { color: var(--text); font-weight: 600; }
 
