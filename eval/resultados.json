@@ -57,23 +57,34 @@
         "recall@5": 0.7872,
         "mrr": 0.5942
       }
+    },
+    {
+      "configuracion": "Demo medida en el navegador (WebAssembly)",
+      "metricas": {
+        "recall@1": 0.5,
+        "recall@3": 0.7128,
+        "recall@5": 0.7128,
+        "mrr": 0.6312
+      },
+      "navegador": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
     }
   ],
-  "demo": "Artículos con el modelo completo, pregunta con el cuantizado (demo)",
+  "demo": "Demo medida en el navegador (WebAssembly)",
+  "medido_en": "navegador",
   "respuestas": {
     "umbral": 0.4582,
     "metricas": {
-      "articulo_correcto_primero": 0.5106,
-      "articulo_correcto_top3": 0.7234,
-      "oracion_correcta": 0.3617,
-      "oracion_correcta_si_articulo_correcto": 0.8085,
+      "articulo_correcto_primero": 0.5319,
+      "articulo_correcto_top3": 0.7447,
+      "oracion_correcta": 0.4255,
+      "oracion_correcta_si_articulo_correcto": 0.8298,
       "respondibles_respondidas": 0.7872,
       "fuera_de_alcance_rechazadas": 0.7143
     },
     "conteos": {
-      "acierto": 14,
-      "articulo_en_top3": 15,
-      "fallo": 8,
+      "acierto": 16,
+      "articulo_en_top3": 14,
+      "fallo": 7,
       "dijo_no_encontrar": 10,
       "rechazo_correcto": 5,
       "respondio_fuera_de_alcance": 2
@@ -93,7 +104,7 @@
           "LCT art. 18",
           "LCT art. 213"
         ],
-        "puntaje": 0.5015,
+        "puntaje": 0.4875,
         "oracion": "En los casos de despido dispuesto por el empleador sin justa causa, habiendo o no mediado preaviso y luego de transcurrido el período de prueba, se deberá abonar al trabajador una indemnización equivalente a un (1) mes de sueldo por cada año de servicio o fracción mayor de tres (3) meses, tomando como base de cálculo la mejor remuneración mensual, normal y habitual devengada durante el último año o durante el tiempo de prestación de servicios si éste fuera menor.",
         "articulo_oracion": "LCT art. 245",
         "posicion": 1,
@@ -113,10 +124,10 @@
         "cita_esperada": "por el empleador, de un (1) mes cuando el trabajador tuviese una antigüedad en el empleo que no exceda de cinco (5) años",
         "recuperados": [
           "LCT art. 231",
-          "Ley 24.013 art. 115",
-          "Ley 24.013 art. 67"
+          "Ley 24.013 art. 67",
+          "Ley 24.013 art. 115"
         ],
-        "puntaje": 0.5117,
+        "puntaje": 0.5069,
         "oracion": "b) por el empleador, de un (1) mes cuando el trabajador tuviese una antigüedad en el empleo que no exceda de cinco (5) años y de dos (2) meses cuando fuere superior.",
         "articulo_oracion": "LCT art. 231",
         "posicion": 1,
@@ -137,10 +148,10 @@
         "recuperados": [
           "LCT art. 231",
           "LCT art. 98",
-          "LCT art. 240"
+          "Ley 24.013 art. 115"
         ],
-        "puntaje": 0.5544,
-        "oracion": "El preaviso, cuando las partes no lo fijen en un término mayor, deberá darse con la anticipación siguiente:",
+        "puntaje": 0.544,
+        "oracion": "Para el supuesto en que el trabajador se encuentre en período de prueba no se requerirá la obligación de preaviso.",
         "articulo_oracion": "LCT art. 231",
         "posicion": 1,
         "oracion_correcta": false,
@@ -160,9 +171,9 @@
         "recuperados": [
           "LCT art. 213",
           "LCT art. 95",
-          "LCT art. 236"
+          "LCT art. 246"
         ],
-        "puntaje": 0.3693,
+        "puntaje": 0.367,
         "oracion": "Si el empleador despidiese al trabajador durante el plazo de las interrupciones pagas por accidente o enfermedad inculpable, deberá abonar, además de las indemnizaciones por despido injustificado, los salarios correspondientes a todo el tiempo que faltare para el vencimiento de aquélla o a la fecha del alta, según demostración que hiciese el trabajador.",
         "articulo_oracion": "LCT art. 213",
         "posicion": null,
@@ -185,7 +196,7 @@
           "LCT art. 92",
           "LCT art. 231"
         ],
-        "puntaje": 0.5577,
+        "puntaje": 0.5616,
         "oracion": "El contrato de trabajo por tiempo indeterminado se entenderá celebrado a prueba durante los primeros seis (6) meses de vigencia.",
         "articulo_oracion": "LCT art. 92 bis",
         "posicion": 1,
@@ -208,7 +219,7 @@
           "LCT art. 224",
           "LCT art. 246"
         ],
-        "puntaje": 0.5803,
+        "puntaje": 0.5766,
         "oracion": "Si el empleador despidiese al trabajador durante el plazo de las interrupciones pagas por accidente o enfermedad inculpable, deberá abonar, además de las indemnizaciones por despido injustificado, los salarios correspondientes a todo el tiempo que faltare para el vencimiento de aquélla o a la fecha del alta, según demostración que hiciese el trabajador.",
         "articulo_oracion": "LCT art. 213",
         "posicion": null,
@@ -231,12 +242,12 @@
           "LCT art. 215",
           "LCT art. 184"
         ],
-        "puntaje": 0.5436,
+        "puntaje": 0.5294,
         "oracion": "Si al reincorporarse el trabajador reemplazado, el trabajador contratado bajo esta modalidad continuare prestando servicios, el contrato se convertirá en uno por tiempo indeterminado.",
         "articulo_oracion": "Ley 24.013 art. 69",
         "posicion": null,
         "oracion_correcta": false,
-        "oracion_correcta_si_articulo_correcto": true,
+        "oracion_correcta_si_articulo_correcto": false,
         "encontrado": true,
         "resultado": "fallo"
       },
@@ -252,9 +263,9 @@
         "recuperados": [
           "LCT art. 150",
           "LCT art. 154",
-          "LCT art. 155"
+          "LCT art. 168"
         ],
-        "puntaje": 0.5302,
+        "puntaje": 0.5149,
         "oracion": "Para determinar la extensión de las vacaciones atendiendo a la antigüedad en el empleo, se computará como tal aquélla que tendría el trabajador al 31 de diciembre del año que correspondan las mismas.",
         "articulo_oracion": "LCT art. 150",
         "posicion": 1,
@@ -277,7 +288,7 @@
           "LCT art. 154",
           "Ley 24.013 art. 67"
         ],
-        "puntaje": 0.5654,
+        "puntaje": 0.559,
         "oracion": "Si vencido el plazo para efectuar la comunicación al trabajador de la fecha de comienzo de sus vacaciones, el empleador no la hubiere practicado, aquél hará uso de ese derecho previa notificación fehaciente de ello, de modo que aquéllas concluyan antes del 31 de mayo.",
         "articulo_oracion": "LCT art. 157",
         "posicion": 2,
@@ -301,7 +312,7 @@
           "LCT art. 141",
           "LCT art. 157"
         ],
-        "puntaje": 0.3875,
+        "puntaje": 0.4021,
         "oracion": "Las vacaciones previstas en este título no son compensables en dinero, salvo lo dispuesto en el artículo 156 de esta ley.",
         "articulo_oracion": "LCT art. 162",
         "posicion": 1,
@@ -324,7 +335,7 @@
           "LCT art. 169",
           "LCT art. 166"
         ],
-        "puntaje": 0.5279,
+        "puntaje": 0.5413,
         "oracion": "El trabajador percibirá retribución durante el período de vacaciones, la que se determinará de la siguiente manera:",
         "articulo_oracion": "LCT art. 155",
         "posicion": 1,
@@ -347,7 +358,7 @@
           "LCT art. 157",
           "LCT art. 170"
         ],
-        "puntaje": 0.4727,
+        "puntaje": 0.4703,
         "oracion": "La fecha de inicio de las vacaciones deberá ser notificada por escrito al trabajador con una antelación no menor a treinta (30) días, sin perjuicio de que las Convenciones Colectivas de Trabajo puedan establecer sistemas diferentes, conforme a las particularidades de cada actividad.",
         "articulo_oracion": "LCT art. 154",
         "posicion": null,
@@ -366,18 +377,18 @@
         ],
         "cita_esperada": "en proporción de un (1) día de descanso por cada veinte (20) días de trabajo efectivo",
         "recuperados": [
-          "LCT art. 150",
           "LCT art. 153",
+          "LCT art. 150",
           "LCT art. 208"
         ],
-        "puntaje": 0.4905,
-        "oracion": "El trabajador gozará de un período mínimo y continuado de descanso anual remunerado por los siguientes plazos:",
-        "articulo_oracion": "LCT art. 150",
-        "posicion": 2,
-        "oracion_correcta": false,
+        "puntaje": 0.498,
+        "oracion": "Cuando el trabajador no llegase a totalizar el tiempo mínimo de trabajo previsto en el artículo 151 de esta ley, gozará de un período de descanso anual, en proporción de un (1) día de descanso por cada veinte (20) días de trabajo efectivo, computable de acuerdo al artículo anterior.",
+        "articulo_oracion": "LCT art. 153",
+        "posicion": 1,
+        "oracion_correcta": true,
         "oracion_correcta_si_articulo_correcto": true,
         "encontrado": true,
-        "resultado": "articulo_en_top3"
+        "resultado": "acierto"
       },
       {
         "id": "q14",
@@ -391,9 +402,9 @@
         "recuperados": [
           "Ley 11.544 art. 1",
           "LCT art. 190",
-          "Ley 11.544 art. 2"
+          "Ley 11.544 art. 5"
         ],
-        "puntaje": 0.5222,
+        "puntaje": 0.539,
         "oracion": "La duración del trabajo no podrá exceder de ocho horas diarias o cuarenta y ocho horas semanales para toda persona ocupada por cuenta ajena en explotaciones públicas o privadas, aunque no persigan fines de lucro.",
         "articulo_oracion": "Ley 11.544 art. 1",
         "posicion": 1,
@@ -416,7 +427,7 @@
           "LCT art. 190",
           "LCT art. 200"
         ],
-        "puntaje": 0.5867,
+        "puntaje": 0.5886,
         "oracion": "La jornada de trabajo nocturno no podrá exceder de siete horas, entendiéndose como tal la comprendida entre las veintiuna y las seis horas.",
         "articulo_oracion": "Ley 11.544 art. 2",
         "posicion": 1,
@@ -439,7 +450,7 @@
           "LCT art. 201",
           "Ley 11.544 art. 5"
         ],
-        "puntaje": 0.548,
+        "puntaje": 0.5491,
         "oracion": "En dichos días los trabajadores que no gozaren de la remuneración respectiva percibirán el salario correspondiente a los mismos, aún cuando coincidan en domingo.",
         "articulo_oracion": "LCT art. 166",
         "posicion": 2,
@@ -460,16 +471,16 @@
         "recuperados": [
           "LCT art. 201",
           "Ley 11.544 art. 5",
-          "LCT art. 207"
+          "LCT art. 203"
         ],
-        "puntaje": 0.5112,
+        "puntaje": 0.5057,
         "oracion": "El empleador deberá abonar al trabajador que prestare servicios en horas suplementarias, medie o no autorización del organismo administrativo competente, un recargo del cincuenta por ciento (50%) calculado sobre el salario habitual, si se tratare del días comunes, y del ciento por ciento (100%) en días sábado después de las trece (13) horas, domingo y feriados.",
         "articulo_oracion": "LCT art. 201",
-        "posicion": null,
+        "posicion": 3,
         "oracion_correcta": false,
         "oracion_correcta_si_articulo_correcto": true,
         "encontrado": true,
-        "resultado": "fallo"
+        "resultado": "articulo_en_top3"
       },
       {
         "id": "q18",
@@ -485,7 +496,7 @@
           "LCT art. 190",
           "Ley 24.013 art. 104"
         ],
-        "puntaje": 0.6305,
+        "puntaje": 0.6411,
         "oracion": "Queda prohibida la ocupación del trabajador desde las trece (13) horas del día sábado hasta las veinticuatro (24) horas del día siguiente, salvo en los casos de excepción previstos en el artículo precedente y los que las leyes o reglamentaciones prevean, en cuyo caso el trabajador gozará de un descanso compensatorio de la misma duración, en la forma y oportunidad que fijen esas disposiciones atendiendo a la estacionalidad de la producción u otras características especiales.",
         "articulo_oracion": "LCT art. 204",
         "posicion": 1,
@@ -508,7 +519,7 @@
           "LCT art. 178",
           "LCT art. 158"
         ],
-        "puntaje": 0.5889,
+        "puntaje": 0.5854,
         "oracion": "Sin embargo, la persona interesada podrá optar por que se le reduzca la licencia anterior al parto, que en tal caso no podrá ser inferior a diez (10) días; el resto del período total de licencia se acumulará al período de descanso posterior al parto.",
         "articulo_oracion": "LCT art. 177",
         "posicion": 1,
@@ -532,7 +543,7 @@
           "LCT art. 177",
           "LCT art. 183"
         ],
-        "puntaje": 0.5458,
+        "puntaje": 0.5403,
         "oracion": "Se presume, salvo prueba en contrario, que el despido de la mujer trabajadora obedece a razones de maternidad o embarazo cuando fuese dispuesto dentro del plazo de siete y medio (7 y 1/2) meses anteriores o posteriores a la fecha del parto, siempre y cuando la mujer haya cumplido con su obligación de notificar y acreditar en forma el hecho del embarazo así, en su caso, el del nacimiento.",
         "articulo_oracion": "LCT art. 178",
         "posicion": 1,
@@ -555,7 +566,7 @@
           "LCT art. 179",
           "LCT art. 237"
         ],
-        "puntaje": 0.5442,
+        "puntaje": 0.5458,
         "oracion": "Sin embargo, la persona interesada podrá optar por que se le reduzca la licencia anterior al parto, que en tal caso no podrá ser inferior a diez (10) días; el resto del período total de licencia se acumulará al período de descanso posterior al parto.",
         "articulo_oracion": "LCT art. 177",
         "posicion": 2,
@@ -578,7 +589,7 @@
           "LCT art. 177",
           "LCT art. 194"
         ],
-        "puntaje": 0.5506,
+        "puntaje": 0.5482,
         "oracion": "a) Por nacimiento de hijo, dos (2) días corridos.",
         "articulo_oracion": "LCT art. 158",
         "posicion": 1,
@@ -601,7 +612,7 @@
           "LCT art. 248",
           "Ley 24.013 art. 115"
         ],
-        "puntaje": 0.5937,
+        "puntaje": 0.5783,
         "oracion": "Cada accidente o enfermedad inculpable que impida la prestación del servicio no afectará el derecho del trabajador a percibir su remuneración durante un período de tres (3) meses, si su antigüedad en el servicio fuere menor de cinco (5) años, y de seis (6) meses si fuera mayor.",
         "articulo_oracion": "LCT art. 208",
         "posicion": 1,
@@ -624,7 +635,7 @@
           "LCT art. 208",
           "LCT art. 213"
         ],
-        "puntaje": 0.5425,
+        "puntaje": 0.5153,
         "oracion": "El trabajador, en el transcurso de la primera jornada de trabajo respecto de la cual estuviere imposibilitado de concurrir, deberá dar aviso de la enfermedad o accidente y del lugar en que se encuentra, salvo casos de fuerza mayor.",
         "articulo_oracion": "LCT art. 209",
         "posicion": 1,
@@ -647,7 +658,7 @@
           "LCT art. 208",
           "LCT art. 254"
         ],
-        "puntaje": 0.5129,
+        "puntaje": 0.532,
         "oracion": "Si el empleador despidiese al trabajador durante el plazo de las interrupciones pagas por accidente o enfermedad inculpable, deberá abonar, además de las indemnizaciones por despido injustificado, los salarios correspondientes a todo el tiempo que faltare para el vencimiento de aquélla o a la fecha del alta, según demostración que hiciese el trabajador.",
         "articulo_oracion": "LCT art. 213",
         "posicion": 1,
@@ -670,8 +681,8 @@
           "LCT art. 211",
           "LCT art. 212"
         ],
-        "puntaje": 0.5753,
-        "oracion": "Cada accidente o enfermedad inculpable que impida la prestación del servicio no afectará el derecho del trabajador a percibir su remuneración durante un período de tres (3) meses, si su antigüedad en el servicio fuere menor de cinco (5) años, y de seis (6) meses si fuera mayor.",
+        "puntaje": 0.5926,
+        "oracion": "La suspensión por causas económicas o disciplinarias dispuestas por el empleador no afectará el derecho del trabajador a percibir la remuneración por los plazos previstos, sea que aquélla se dispusiera estando el trabajador enfermo o accidentado, o que estas circunstancias fuesen sobrevinientes.",
         "articulo_oracion": "LCT art. 208",
         "posicion": 2,
         "oracion_correcta": false,
@@ -713,10 +724,10 @@
         "cita_esperada": "deberán comunicarse por escrito, con expresión suficientemente clara de los motivos en que se funda la ruptura del contrato",
         "recuperados": [
           "LCT art. 243",
-          "LCT art. 246",
-          "LCT art. 213"
+          "LCT art. 213",
+          "LCT art. 246"
         ],
-        "puntaje": 0.5545,
+        "puntaje": 0.5426,
         "oracion": "El despido por justa causa dispuesto por el empleador como la denuncia del contrato de trabajo fundada en justa causa que hiciera el trabajador, deberán comunicarse por escrito, con expresión suficientemente clara de los motivos en que se funda la ruptura del contrato.",
         "articulo_oracion": "LCT art. 243",
         "posicion": 1,
@@ -735,13 +746,13 @@
         ],
         "cita_esperada": "sólo se configurará previa constitución en mora, mediante intimación hecha en forma fehaciente a que se reintegre al trabajo",
         "recuperados": [
-          "Ley 24.013 art. 69",
           "LCT art. 98",
-          "Ley 24.013 art. 115"
+          "Ley 24.013 art. 115",
+          "Ley 24.013 art. 69"
         ],
-        "puntaje": 0.4847,
-        "oracion": "Si al reincorporarse el trabajador reemplazado, el trabajador contratado bajo esta modalidad continuare prestando servicios, el contrato se convertirá en uno por tiempo indeterminado.",
-        "articulo_oracion": "Ley 24.013 art. 69",
+        "puntaje": 0.4776,
+        "oracion": "El trabajador deberá manifestar su decisión de continuar o no la relación laboral en un plazo de cinco (5) días de notificado, sea por escrito o presentándose ante el empleador.",
+        "articulo_oracion": "LCT art. 98",
         "posicion": null,
         "oracion_correcta": false,
         "oracion_correcta_si_articulo_correcto": true,
@@ -760,10 +771,10 @@
         "cita_esperada": "tendrá derecho a las indemnizaciones previstas en los artículos 232, 233 y 245",
         "recuperados": [
           "LCT art. 213",
-          "LCT art. 246",
-          "LCT art. 245"
+          "LCT art. 245",
+          "LCT art. 246"
         ],
-        "puntaje": 0.4786,
+        "puntaje": 0.4694,
         "oracion": "Si el empleador despidiese al trabajador durante el plazo de las interrupciones pagas por accidente o enfermedad inculpable, deberá abonar, además de las indemnizaciones por despido injustificado, los salarios correspondientes a todo el tiempo que faltare para el vencimiento de aquélla o a la fecha del alta, según demostración que hiciese el trabajador.",
         "articulo_oracion": "LCT art. 213",
         "posicion": 2,
@@ -787,12 +798,12 @@
           "LCT art. 246",
           "LCT art. 95"
         ],
-        "puntaje": 0.4541,
-        "oracion": "Será considerado despido por un acto de discriminación aquel originado por motivos de raza o etnia, religión, nacionalidad, ideología, opinión política o gremial, sexo o género, orientación sexual, posición económica, caracteres físicos o discapacidad.",
+        "puntaje": 0.4548,
+        "oracion": "En este supuesto la prueba estará a cargo de quien invoque la causal, y en caso de sentencia judicial que corrobore el origen discriminatorio del despido, corresponderá el pago de una indemnización agravada especial que ascenderá a un monto equivalente al cincuenta por ciento (50%) de la establecida por el artículo 245 de la ley 20.744 (t.o. 1976) y sus modificatorias o de la indemnización por antigüedad del régimen especial aplicable al caso.",
         "articulo_oracion": "LCT art. 245 bis",
         "posicion": 1,
-        "oracion_correcta": false,
-        "oracion_correcta_si_articulo_correcto": false,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
         "encontrado": false,
         "resultado": "dijo_no_encontrar"
       },
@@ -810,7 +821,7 @@
           "LCT art. 172",
           "LCT art. 17"
         ],
-        "puntaje": 0.5163,
+        "puntaje": 0.5192,
         "oracion": "El empleador debe dispensar a todos los trabajadores igual trato en identidad de situaciones.",
         "articulo_oracion": "LCT art. 81",
         "posicion": 3,
@@ -833,7 +844,7 @@
           "LCT art. 123",
           "LCT art. 156"
         ],
-        "puntaje": 0.4437,
+        "puntaje": 0.4541,
         "oracion": "Si el empleador despidiese al trabajador durante el plazo de las interrupciones pagas por accidente o enfermedad inculpable, deberá abonar, además de las indemnizaciones por despido injustificado, los salarios correspondientes a todo el tiempo que faltare para el vencimiento de aquélla o a la fecha del alta, según demostración que hiciese el trabajador.",
         "articulo_oracion": "LCT art. 213",
         "posicion": null,
@@ -902,7 +913,7 @@
           "LCT art. 208",
           "LCT art. 255"
         ],
-        "puntaje": 0.4839,
+        "puntaje": 0.4907,
         "oracion": "Artículo 76: inciso a): Un mes de sueldo por cada año de servicio o fracción mayor de tres meses, tomando como base la mejor remuneración mensual normal y habitual percibida durante el último año o durante el plazo de prestación de servicios si éste fuera menor.",
         "articulo_oracion": "Ley 24.013 art. 155",
         "posicion": null,
@@ -948,7 +959,7 @@
           "LCT art. 138",
           "LCT art. 74"
         ],
-        "puntaje": 0.4151,
+        "puntaje": 0.4235,
         "oracion": "El empleador podrá efectuar adelantos de remuneraciones al trabajador hasta un cincuenta (50) por ciento de las mismas, correspondientes a no más de un período de pago.",
         "articulo_oracion": "LCT art. 130",
         "posicion": null,
@@ -969,16 +980,16 @@
         "recuperados": [
           "LCT art. 140",
           "Ley 24.013 art. 7",
-          "LCT art. 138"
+          "Ley 24.013 art. 113"
         ],
-        "puntaje": 0.5449,
-        "oracion": "El recibo de pago deberá necesariamente contener, como mínimo, las siguientes enunciaciones:",
+        "puntaje": 0.5256,
+        "oracion": "Nombre íntegro o razón social del empleador, su domicilio y su Clave Única de Identificación Tributaria (CUIT);",
         "articulo_oracion": "LCT art. 140",
         "posicion": 1,
-        "oracion_correcta": false,
-        "oracion_correcta_si_articulo_correcto": false,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
         "encontrado": true,
-        "resultado": "articulo_en_top3"
+        "resultado": "acierto"
       },
       {
         "id": "q40",
@@ -994,7 +1005,7 @@
           "LCT art. 52",
           "Ley 24.013 art. 7"
         ],
-        "puntaje": 0.581,
+        "puntaje": 0.5799,
         "oracion": "El empleador deberá conservar los recibos y otras constancias de pago a fin de acreditar sus obligaciones considerando el plazo de prescripción de obligaciones laborales -dos (2) años-, y previsionales -diez (10) años-.",
         "articulo_oracion": "LCT art. 143",
         "posicion": 1,
@@ -1015,9 +1026,9 @@
         "recuperados": [
           "Ley 24.013 art. 120",
           "Ley 24.013 art. 121",
-          "Ley 24.013 art. 7 ter"
+          "LCT art. 29"
         ],
-        "puntaje": 0.4542,
+        "puntaje": 0.4539,
         "oracion": "Los empleadores están obligados a:",
         "articulo_oracion": "Ley 24.013 art. 120",
         "posicion": null,
@@ -1040,7 +1051,7 @@
           "Ley 24.013 art. 91",
           "Ley 24.013 art. 19"
         ],
-        "puntaje": 0.3317,
+        "puntaje": 0.3335,
         "oracion": "La autoridad de aplicación asegurará un mecanismo ágil, simplificado y diferenciado para la confección de los recibos de sueldo en el sistema de registración, especialmente para las empresas de hasta doce (12) trabajadores inclusive.",
         "articulo_oracion": "Ley 24.013 art. 7",
         "posicion": 1,
@@ -1063,7 +1074,7 @@
           "Ley 24.013 art. 7 ter",
           "Ley 24.013 art. 121"
         ],
-        "puntaje": 0.4318,
+        "puntaje": 0.4382,
         "oracion": "Si el día de pago coincidiera con un día en que no desarrolla actividad la empleadora, por tratarse de días sábado, domingo, feriado o no laborable, el pago se efectuará el día hábil inmediato posterior, dentro de las horas prefijadas.",
         "articulo_oracion": "LCT art. 129",
         "posicion": 2,
@@ -1084,9 +1095,9 @@
         "recuperados": [
           "LCT art. 80",
           "Ley 24.013 art. 115",
-          "LCT art. 211"
+          "LCT art. 252"
         ],
-        "puntaje": 0.668,
+        "puntaje": 0.6585,
         "oracion": "Dentro del plazo de cuarenta y cinco (45) días hábiles desde la extinción del contrato de trabajo, el empleador deberá entregar al trabajador los certificados en los que consten los datos relativos a la relación laboral, la función desempeñada, las capacitaciones realizadas y la constancia del ingreso de los aportes y contribuciones al Sistema de Seguridad Social.",
         "articulo_oracion": "LCT art. 80",
         "posicion": 1,
@@ -1109,7 +1120,7 @@
           "LCT art. 93",
           "LCT art. 91"
         ],
-        "puntaje": 0.6068,
+        "puntaje": 0.6069,
         "oracion": "b) la duración de la causa que diera origen a estos contratos no podrá exceder de seis meses por año y hasta un máximo de un año en un período de tres años.",
         "articulo_oracion": "Ley 24.013 art. 72",
         "posicion": 2,
@@ -1130,9 +1141,9 @@
         "recuperados": [
           "Ley 24.013 art. 67",
           "Ley 24.013 art. 69",
-          "LCT art. 94"
+          "LCT art. 98"
         ],
-        "puntaje": 0.4791,
+        "puntaje": 0.4817,
         "oracion": "Contrato de trabajo eventual",
         "articulo_oracion": "Ley 24.013 art. 67",
         "posicion": null,
@@ -1155,7 +1166,7 @@
           "Ley 24.013 art. 67",
           "Ley 24.013 art. 69"
         ],
-        "puntaje": 0.4391,
+        "puntaje": 0.4394,
         "oracion": "El empleador está facultado para introducir todos aquellos cambios relativos a la forma y modalidades de la prestación del trabajo, en tanto esos cambios no alteren modalidades esenciales del contrato, ni causen perjuicio material al trabajador.",
         "articulo_oracion": "LCT art. 66",
         "posicion": 1,
@@ -1176,7 +1187,7 @@
           "LCT art. 118",
           "Ley 24.013 art. 138"
         ],
-        "puntaje": 0.6491,
+        "puntaje": 0.6571,
         "oracion": "El salario mínimo, vital y móvil garantizado por el artículo 14 bis de la Constitución Nacional y previsto por el artículo 116 de la Ley de Contrato de Trabajo (t.o. 1976) será determinado por el Consejo Nacional del Empleo, la Productividad y el Salario Mínimo, Vital y Móvil teniendo en cuenta los datos de la situación socioeconómica, los objetivos del instituto y la razonabilidad de la adecuación entre ambos.",
         "articulo_oracion": "Ley 24.013 art. 139",
         "encontrado": true,
@@ -1192,9 +1203,9 @@
         "recuperados": [
           "Ley 24.013 art. 155",
           "LCT art. 118",
-          "LCT art. 137"
+          "Ley 24.013 art. 142"
         ],
-        "puntaje": 0.3769,
+        "puntaje": 0.3841,
         "oracion": "Dicha base no podrá exceder de tres veces el importe mensual de la suma que resulta del promedio de todas las remuneraciones fijadas por la Comisión Nacional de Trabajo Agrario y vigentes a la fecha de despido.",
         "articulo_oracion": "Ley 24.013 art. 155",
         "encontrado": false,
@@ -1210,9 +1221,9 @@
         "recuperados": [
           "Ley 24.013 art. 155",
           "LCT art. 126",
-          "LCT art. 245"
+          "LCT art. 112"
         ],
-        "puntaje": 0.4467,
+        "puntaje": 0.4273,
         "oracion": "Artículo 76: inciso a): Un mes de sueldo por cada año de servicio o fracción mayor de tres meses, tomando como base la mejor remuneración mensual normal y habitual percibida durante el último año o durante el plazo de prestación de servicios si éste fuera menor.",
         "articulo_oracion": "Ley 24.013 art. 155",
         "encontrado": false,
@@ -1227,11 +1238,11 @@
         "cita_esperada": null,
         "recuperados": [
           "LCT art. 130",
-          "LCT art. 131",
-          "LCT art. 79"
+          "LCT art. 79",
+          "LCT art. 131"
         ],
-        "puntaje": 0.393,
-        "oracion": "Los recibos por anticipo o entregas a cuenta de salarios, hechos al trabajador, deberán ajustarse en su forma y contenido a lo que se prevé en los artículos 138, 139 y 140, incisos a), b), g), h) e i) de la presente ley.",
+        "puntaje": 0.3856,
+        "oracion": "El empleador podrá efectuar adelantos de remuneraciones al trabajador hasta un cincuenta (50) por ciento de las mismas, correspondientes a no más de un período de pago.",
         "articulo_oracion": "LCT art. 130",
         "encontrado": false,
         "resultado": "rechazo_correcto"
@@ -1248,7 +1259,7 @@
           "LCT art. 170",
           "LCT art. 213"
         ],
-        "puntaje": 0.5233,
+        "puntaje": 0.5215,
         "oracion": "El trabajador, en el transcurso de la primera jornada de trabajo respecto de la cual estuviere imposibilitado de concurrir, deberá dar aviso de la enfermedad o accidente y del lugar en que se encuentra, salvo casos de fuerza mayor.",
         "articulo_oracion": "LCT art. 209",
         "encontrado": true,
@@ -1263,10 +1274,10 @@
         "cita_esperada": null,
         "recuperados": [
           "Ley 24.013 art. 156",
-          "Ley 11.544 art. 5",
-          "LCT art. 201"
+          "LCT art. 201",
+          "Ley 11.544 art. 5"
         ],
-        "puntaje": 0.3835,
+        "puntaje": 0.3895,
         "oracion": "Los aportes y contribuciones establecidas por el título VIII de la presente ley serán exigibles a partir de los sueldos devengados desde el primer día del mes siguiente al de vigencia de la presente ley.",
         "articulo_oracion": "Ley 24.013 art. 156",
         "encontrado": false,
@@ -1282,14 +1293,22 @@
         "recuperados": [
           "LCT art. 201",
           "LCT art. 168",
-          "LCT art. 129"
+          "LCT art. 166"
         ],
-        "puntaje": 0.4552,
+        "puntaje": 0.4561,
         "oracion": "El empleador deberá abonar al trabajador que prestare servicios en horas suplementarias, medie o no autorización del organismo administrativo competente, un recargo del cincuenta por ciento (50%) calculado sobre el salario habitual, si se tratare del días comunes, y del ciento por ciento (100%) en días sábado después de las trece (13) horas, domingo y feriados.",
         "articulo_oracion": "LCT art. 201",
         "encontrado": false,
         "resultado": "rechazo_correcto"
       }
     ]
+  },
+  "respuestas_python": {
+    "articulo_correcto_primero": 0.5106,
+    "articulo_correcto_top3": 0.7234,
+    "oracion_correcta": 0.3617,
+    "oracion_correcta_si_articulo_correcto": 0.8085,
+    "respondibles_respondidas": 0.7872,
+    "fuera_de_alcance_rechazadas": 0.7143
   }
 }

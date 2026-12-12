@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluación del asistente</title>
+  <meta name="description" content="Cuánto acierta el asistente de ley laboral en preguntas de prueba, qué configuraciones se compararon y en qué casos falla.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="eval.js"></script>
+</head>
+<body>
+  <main class="ancho">
+    <nav class="superior" aria-label="Secciones">
+      <a href="./">Asistente</a>
+      <a href="evaluacion.html" aria-current="page">Evaluación: cuánto acierta</a>
+      <a href="https://github.com/NachoMuesa/portfolio-rag-laboral">Código</a>
+      <a href="https://nachomuesa.github.io/proyectos/">Portfolio</a>
+    </nav>
+
+    <header>
+      <p class="label">Evaluación · preguntas de prueba</p>
+      <h1>Cuánto acierta y dónde falla</h1>
+      <p class="lead" id="intro"></p>
+    </header>
+
+    <section aria-labelledby="t-demo">
+      <h2 id="t-demo">Resultados de la demo</h2>
+      <div class="metricas" id="metricas"></div>
+      <p class="aviso" id="nota-umbral"></p>
+    </section>
+
+    <section aria-labelledby="t-config">
+      <h2 id="t-config">Qué configuraciones se compararon</h2>
+      <p class="lead">Recall@k: parte de los artículos esperados que aparece entre los k primeros. MRR: promedio de 1 / posición del
+        primer artículo correcto (1 = siempre primero). La fila resaltada es la que usa la demo.</p>
+      <div class="tabla-envoltura">
+        <table id="tabla-config">
+          <caption>Recuperación de artículos en las preguntas con respuesta</caption>
+          <thead><tr><th scope="col">Configuración</th><th scope="col" class="num">Recall@1</th><th scope="col" class="num">Recall@3</th>
+            <th scope="col" class="num">Recall@5</th><th scope="col" class="num">MRR</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-casos">
+      <h2 id="t-casos">Cada pregunta, con su resultado</h2>
+      <div class="filtro">
+        <label for="f-resultado">Mostrar</label>
+        <select id="f-resultado"></select>
+        <span id="f-estado" role="status" aria-live="polite"></span>
+      </div>
+      <div class="tabla-envoltura">
+        <table id="tabla-casos">
+          <caption>Artículo esperado en negrita cuando aparece entre los recuperados</caption>
+          <thead><tr><th scope="col">Pregunta</th><th scope="col">Esperado</th><th scope="col">Recuperados (top 3)</th>
+            <th scope="col">Oración destacada</th><th scope="col">Resultado</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <p>Método: 54 preguntas escritas como las haría un empleador o un empleado, con el artículo que las responde y una cita
+        textual verificada contra el texto oficial. Siete preguntas son a propósito fuera de alcance (salario mínimo vigente,
+        monotributo, convenios, impuestos). La oración destacada cuenta como correcta si contiene al menos la mitad de las
+        palabras de la cita esperada.</p>
+    </footer>
+  </main>
+</body>
+</html>

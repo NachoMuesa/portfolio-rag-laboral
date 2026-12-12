@@ -45,24 +45,46 @@ def choose_threshold(answerable: list[float], out_of_scope: list[float]) -> floa
     return round(best, 4)
 
 
-def evaluate_answers(retriever: Retriever, questions: list[dict]) -> dict:
+def python_answers(retriever: Retriever, questions: list[dict], k: int = 5) -> dict:
+    """Raw answers per question, as the browser check also writes them: top k articles with score and
+    highlighted sentence, plus the sentence chosen inside the expected article (to judge sentence choice alone)."""
+    raw = {}
+    for q in questions:
+        result = answer(q["pregunta"], retriever, k=k, threshold=0.0)
+        alone = None
+        if q["articulos_esperados"]:
+            article = retriever.article(q["articulos_esperados"][0])
+            query_vector = retriever.embedder.embed_query(q["pregunta"])
+            alone, _ = best_sentence(query_vector, split_sentences(article.texto) or [article.texto], retriever)
+        raw[q["id"]] = {"resultados": [{k2: r[k2] for k2 in ("id", "puntaje", "oracion")} for r in result["resultados"]],
+                        "oracion_sola": alone}
+    return raw
+
+
+def ranking_metrics(questions: list[dict], raw: dict) -> dict:
+    answerable = [q for q in questions if q["articulos_esperados"]]
+    ranked = [[r["id"] for r in raw[q["id"]]["resultados"]] for q in answerable]
+    expected = [q["articulos_esperados"] for q in answerable]
+    metrics = {f"recall@{k}": round(recall_at_k(ranked, expected, k), 4) for k in KS}
+    metrics["mrr"] = round(mrr(ranked, expected), 4)
+    return metrics
+
+
+def evaluate_answers(questions: list[dict], raw: dict, shown: int = 3) -> dict:
     rows = []
     for q in questions:
-        result = answer(q["pregunta"], retriever, k=3, threshold=0.0)
-        top = result["resultados"][0]
+        results = raw[q["id"]]["resultados"][:shown]
+        top = results[0]
         row = {"id": q["id"], "pregunta": q["pregunta"], "tema": q.get("tema"), "tipo": q.get("tipo"),
                "esperados": q["articulos_esperados"], "cita_esperada": q["cita_textual"],
-               "recuperados": [r["id"] for r in result["resultados"]], "puntaje": top["puntaje"],
+               "recuperados": [r["id"] for r in results], "puntaje": round(top["puntaje"], 4),
                "oracion": top["oracion"], "articulo_oracion": top["id"]}
         if q["articulos_esperados"]:
             expected = q["articulos_esperados"]
-            row["posicion"] = next((i for i, r in enumerate(result["resultados"], 1) if r["id"] in expected), None)
+            row["posicion"] = next((i for i, r in enumerate(results, 1) if r["id"] in expected), None)
             row["oracion_correcta"] = top["id"] == expected[0] and overlap(q["cita_textual"], top["oracion"]) >= SENTENCE_HIT
-            # Sentence choice alone: run it on the expected article even when retrieval missed it.
-            article = retriever.article(expected[0])
-            query_vector = retriever.embedder.embed_query(q["pregunta"])
-            alone, _ = best_sentence(query_vector, split_sentences(article.texto) or [article.texto], retriever)
-            row["oracion_correcta_si_articulo_correcto"] = overlap(q["cita_textual"], alone) >= SENTENCE_HIT
+            # Sentence choice alone: the sentence picked inside the expected article, even when retrieval missed it.
+            row["oracion_correcta_si_articulo_correcto"] = overlap(q["cita_textual"], raw[q["id"]]["oracion_sola"]) >= SENTENCE_HIT
         rows.append(row)
 
     answerable = [r for r in rows if r["esperados"]]
@@ -94,6 +116,10 @@ def evaluate_answers(retriever: Retriever, questions: list[dict]) -> dict:
     }
 
 
+BROWSER = EVAL / "respuestas_navegador.json"
+BROWSER_ROW = "Demo medida en el navegador (WebAssembly)"
+
+
 def main() -> None:
     questions = load_questions()
     articles = load_articles()
@@ -109,22 +135,36 @@ def main() -> None:
         ("Híbrido RRF (BM25 + demo)", demo, "hybrid"),
     ]
     table = [{"configuracion": name, "metricas": retrieval_metrics(r, questions, mode)} for name, r, mode in configs]
+
+    # The published numbers are the browser's when they exist: WebAssembly computes the quantized model's int8
+    # math slightly differently from onnxruntime on the CPU (cosine 0.97 on the same question).
+    python_raw = python_answers(demo, questions)
+    measured_in = "python"
+    raw = python_raw
+    if BROWSER.exists():
+        browser = json.loads(BROWSER.read_text(encoding="utf-8"))
+        if set(browser["respuestas"]) == {q["id"] for q in questions}:
+            raw, measured_in = browser["respuestas"], "navegador"
+            table.append({"configuracion": BROWSER_ROW, "metricas": ranking_metrics(questions, raw),
+                          "navegador": browser.get("navegador")})
     result = {
         "preguntas": len(questions),
         "respondibles": sum(bool(q["articulos_esperados"]) for q in questions),
         "fuera_de_alcance": sum(not q["articulos_esperados"] for q in questions),
         "criterio_oracion": SENTENCE_HIT,
         "recuperacion": table,
-        "demo": DEMO,
-        "respuestas": evaluate_answers(demo, questions),
+        "demo": BROWSER_ROW if measured_in == "navegador" else DEMO,
+        "medido_en": measured_in,
+        "respuestas": evaluate_answers(questions, raw),
+        "respuestas_python": evaluate_answers(questions, python_raw)["metricas"],
     }
     (EVAL / "resultados.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     for row in table:
         m = row["metricas"]
         print(f"{row['configuracion']:46s} R@1 {m['recall@1']:.2f}  R@3 {m['recall@3']:.2f}  R@5 {m['recall@5']:.2f}  MRR {m['mrr']:.2f}")
-    print("Umbral:", result["respuestas"]["umbral"])
+    print("Medido en:", measured_in, "· umbral:", result["respuestas"]["umbral"])
     for k, v in result["respuestas"]["metricas"].items():
-        print(f"  {k}: {v:.2f}")
+        print(f"  {k}: {v:.2f}   (python: {result['respuestas_python'][k]:.2f})")
     print("  conteos:", result["respuestas"]["conteos"])
 
 

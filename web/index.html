@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistente de ley laboral</title>
+  <meta name="description" content="Pregunta sobre la Ley de Contrato de Trabajo y leyes complementarias: el asistente encuentra el artículo y resalta la oración que responde, con su cita.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="superior" aria-label="Secciones">
+      <a href="./" aria-current="page">Asistente</a>
+      <a href="evaluacion.html">Evaluación: cuánto acierta</a>
+      <a href="https://github.com/NachoMuesa/portfolio-rag-laboral">Código</a>
+      <a href="https://nachomuesa.github.io/proyectos/">Portfolio</a>
+    </nav>
+
+    <header>
+      <p class="label">Asistente con citas · ley laboral argentina</p>
+      <h1>Pregunta y te muestro qué dice la ley, artículo por artículo</h1>
+      <p class="lead">Busca en la <strong>Ley de Contrato de Trabajo</strong>, la <strong>Ley 24.013</strong> y la
+        <strong>Ley 11.544</strong> (textos oficiales de InfoLEG). No redacta: te muestra los artículos más cercanos y
+        resalta la oración que mejor responde, con su cita. Así nada de lo que ves está inventado.</p>
+      <p class="aviso">No es asesoramiento legal. <span id="aviso-metrica"></span>
+        <a href="evaluacion.html">Mira dónde falla</a> antes de confiar en una respuesta.</p>
+    </header>
+
+    <section aria-labelledby="t-pregunta">
+      <h2 id="t-pregunta">Tu pregunta</h2>
+      <div class="modelo" id="modelo">
+        <p id="modelo-texto">Preparando el modelo de búsqueda…</p>
+        <progress id="modelo-barra" max="100" value="0" aria-labelledby="modelo-texto"></progress>
+      </div>
+      <form class="pregunta" id="form">
+        <label for="q" class="visually-hidden" style="position:absolute;left:-9999px">Pregunta</label>
+        <input id="q" name="q" type="text" autocomplete="off" required maxlength="300"
+               placeholder="Por ejemplo: ¿cuántos días de vacaciones me corresponden?">
+        <button id="buscar" type="submit" disabled>Buscar en la ley</button>
+      </form>
+      <div class="chips" id="ejemplos" aria-label="Preguntas de ejemplo"></div>
+      <p class="estado" id="estado" role="status" aria-live="polite"></p>
+      <div id="respuesta"></div>
+    </section>
+
+    <footer id="pie">
+      <p>Cómo funciona: cada artículo vigente se convirtió en un vector con el modelo
+        <a href="https://huggingface.co/jinaai/jina-embeddings-v2-base-es">jina-embeddings-v2-base-es</a>. Tu pregunta se
+        convierte con una versión comprimida del mismo modelo (162 MB, se descarga una vez y queda en caché) y se compara
+        con todos los artículos dentro de tu navegador: la pregunta no sale de tu computadora.</p>
+      <p id="fuentes"></p>
+    </footer>
+  </main>
+</body>
+</html>
