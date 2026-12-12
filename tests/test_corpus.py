@@ -88,3 +88,11 @@ def test_signatures_after_the_last_article_are_dropped() -> None:
     last = parse_law(REAL_LAYOUT, ley="LCT")[-1]
 
     assert last.texto == "Comuníquese al Poder Ejecutivo."
+
+
+def test_repeal_note_with_space_after_parenthesis_is_flagged() -> None:
+    page = ("<p>ARTICULO 8. — ( Artículo derogado por art. 99 de la Ley N° 27.742 B.O. 8/7/2024. "
+            "Vigencia: a partir del día siguiente al de su publicación en el Boletín Oficial de la República Argentina.)</p>"
+            ).encode("cp1252")
+
+    assert parse_law(page, ley="Ley 24.013")[0].derogado is True

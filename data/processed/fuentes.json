@@ -21,19 +21,7 @@
     "bytes": 100305,
     "sha256": "2a2fedb493126e46fe308720d1756845032e7bc1b04739d89342fa5d5db5d920",
     "articulos": 162,
-    "derogados": 32
-  },
-  {
-    "id": "ley25323",
-    "ley": "Ley 25.323",
-    "nombre": "Ley 25.323 de indemnizaciones laborales",
-    "url": "http://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64554/norma.htm",
-    "last_modified": null,
-    "downloaded_at": "2026-12-12T14:14:32+00:00",
-    "bytes": 4894,
-    "sha256": "5edb5bab9451fc55de69a6dd49da0ab2c0f200499c2abf6035dbcef8a5c99f94",
-    "articulos": 4,
-    "derogados": 0
+    "derogados": 42
   },
   {
     "id": "ley11544",

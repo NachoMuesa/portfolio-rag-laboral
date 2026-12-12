@@ -21,13 +21,13 @@ RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 
 BASE = "http://servicios.infoleg.gob.ar/infolegInternet/anexos/"
+# Ley 25.323 (doubled severance for unregistered work) is left out on purpose: art. 100 of Ley 27.742
+# (B.O. 8/7/2024) repealed it in full, and InfoLEG only publishes its original text.
 SOURCES = [
     {"id": "lct", "ley": "LCT", "nombre": "Ley 20.744 de Contrato de Trabajo (texto ordenado y actualizado)",
      "url": BASE + "25000-29999/25552/texact.htm"},
     {"id": "ley24013", "ley": "Ley 24.013", "nombre": "Ley 24.013 Nacional de Empleo (texto actualizado)",
      "url": BASE + "0-4999/412/texact.htm"},
-    {"id": "ley25323", "ley": "Ley 25.323", "nombre": "Ley 25.323 de indemnizaciones laborales",
-     "url": BASE + "60000-64999/64554/norma.htm"},
     {"id": "ley11544", "ley": "Ley 11.544", "nombre": "Ley 11.544 de jornada de trabajo (texto actualizado)",
      "url": BASE + "60000-64999/63368/texact.htm"},
 ]
@@ -45,7 +45,8 @@ STOP = re.compile(
 )
 # Signatures glued to the last article in the same paragraph: "Comuníquese al Poder Ejecutivo. -ALBERTO R PIERRI.-LUIS..."
 SIGNATURES = re.compile(r"\s+-\s*[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ.]+(?: [A-ZÁÉÍÓÚÑ.]+)+\.?\s*-.*$", re.S)
-NOTE = re.compile(r"\((?:Art[íi]culo|Inciso|P[áa]rrafo|Ap[áa]rtado)[^()]*\)", re.I)
+# InfoLEG amendment notes: "(Artículo sustituido por art. 2° de la Ley N° 25.877 B.O. 19/3/2004)", "( Artículo derogado ...)".
+NOTE = re.compile(r"\(\s*[^()]*(?:derog|sustitu|incorpor|B\.O\.)[^()]*\)", re.I)
 MAX_TITLE_WORDS = 8
 
 
