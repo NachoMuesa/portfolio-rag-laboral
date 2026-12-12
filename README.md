@@ -2,7 +2,7 @@
 
 [![Publicación](https://github.com/NachoMuesa/portfolio-rag-laboral/actions/workflows/pages.yml/badge.svg)](https://github.com/NachoMuesa/portfolio-rag-laboral/actions/workflows/pages.yml)
 
-**Pregunta:** ¿se puede armar un asistente que responda sobre la ley laboral citando el artículo exacto, sin inventar nada, y que muestre en qué porcentaje acierta?
+**Pregunta:** ¿se puede armar un asistente que responda sobre la ley laboral citando el artículo exacto con el texto literal de la ley, y que muestre en qué porcentaje acierta?
 
 **Resultado:** la demo corre entera en el navegador, sin servidor ni claves. En 47 preguntas de prueba encuentra el artículo correcto en primer lugar en el 53 % de los casos y entre los 3 que muestra en el 74 %. Cuando el artículo es el correcto, resalta la oración que responde en el 89 %. Rechaza 5 de 7 preguntas fuera de alcance, pero también deja sin respuesta 10 de las 47 que sí la tenían. Los números se midieron en el navegador, con el mismo motor que usa la demo.
 
