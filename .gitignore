@@ -7,3 +7,6 @@ data/raw/
 site/
 data/processed/vectores_*.npy
 data/processed/oraciones_*.npz
+
+# Local working notes (private, never published)
+odd/
