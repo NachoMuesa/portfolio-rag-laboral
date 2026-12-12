@@ -1,7 +1,9 @@
 /* Color tokens (--ink, --accent, ...) come from https://nachomuesa.github.io/tokens.css, linked in
-   the HTML before this file. If it fails to load, color-scheme keeps the page dark and readable. */
-:root {
-  color-scheme: dark;
+   the HTML before this file, in a light and a dark theme (it also sets color-scheme for each). If it
+   fails to load, this color-scheme keeps the page readable in the visitor's system theme. The html
+   selector is weaker than the :root rules of tokens.css, so it never overrides the applied theme. */
+html {
+  color-scheme: light dark;
 }
 
 * { box-sizing: border-box; }
