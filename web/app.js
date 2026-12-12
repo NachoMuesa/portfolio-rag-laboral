@@ -1,6 +1,6 @@
 // Page wiring: loads the data and the quantized model, then answers with motor.js (same logic as rag.extract).
 import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
-import { answer, sentenceIn } from "./motor.js";
+import { answer, indexSentences, sentenceIn } from "./motor.js";
 
 const $ = (id) => document.getElementById(id);
 const pct = (x) => `${Math.round(x * 100)} %`;
@@ -49,14 +49,18 @@ function render(result, meta) {
 }
 
 async function main() {
-  const [articles, meta, results, examples, buffer] = await Promise.all([
+  const [articles, meta, results, examples, buffer, sentenceRows, sentenceBuffer] = await Promise.all([
     fetch("datos/articulos.json").then((r) => r.json()),
     fetch("datos/meta.json").then((r) => r.json()),
     fetch("datos/resultados.json").then((r) => r.json()),
     fetch("datos/ejemplos.json").then((r) => r.json()),
     fetch("datos/vectores.bin").then((r) => r.arrayBuffer()),
+    fetch("datos/oraciones.json").then((r) => r.json()),
+    fetch("datos/oraciones.bin").then((r) => r.arrayBuffer()),
   ]);
   const vectors = new Float32Array(buffer);
+  const sentences = indexSentences(sentenceRows, meta.vectores.dimension);
+  const sentenceVectors = new Float32Array(sentenceBuffer);
   const m = results.respuestas.metricas;
   $("aviso-metrica").textContent = `En ${results.respondibles} preguntas de prueba encuentra el artículo correcto en 1.er lugar en el ` +
     `${pct(m.articulo_correcto_primero)} de los casos y entre los 3 primeros en el ${pct(m.articulo_correcto_top3)}.`;
@@ -66,6 +70,7 @@ async function main() {
   const files = {};
   const extractor = await pipeline("feature-extraction", meta.modelo, {
     dtype: meta.dtype_pregunta,
+    device: "wasm", // explicit: the quantized model is measured on WebAssembly; WebGPU would change the numbers
     progress_callback: (p) => {
       if (p.status !== "progress" || !p.total) return;
       files[p.file] = [p.loaded, p.total];
@@ -79,14 +84,14 @@ async function main() {
     const d = t.dims[1];
     return texts.map((_, i) => t.data.slice(i * d, (i + 1) * d));
   };
-  const engine = { articles, vectors, dimension: meta.vectores.dimension, threshold: meta.umbral, embed };
+  const engine = { articles, vectors, dimension: meta.vectores.dimension, threshold: meta.umbral, embed, sentences, sentenceVectors };
   state.ask = (q) => answer(q, engine);
   // Raw output for scripts/evaluar_navegador.mjs: top 5 and the sentence chosen inside the expected article.
   state.raw = async (q, expectedId) => {
     const r = await answer(q, engine, 5);
-    const expected = articles.find((a) => a.id === expectedId);
+    const row = articles.findIndex((a) => a.id === expectedId);
     return { resultados: r.resultados.map(({ id, puntaje, oracion }) => ({ id, puntaje, oracion })),
-             oracion_sola: expected ? await sentenceIn(q, expected, embed) : null };
+             oracion_sola: row >= 0 ? await sentenceIn(q, row, engine) : null };
   };
   state.ready = true;
   $("modelo").hidden = true;
@@ -95,6 +100,7 @@ async function main() {
   const ask = async (q) => {
     $("buscar").disabled = true;
     $("estado").textContent = "Buscando…";
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))); // let the page paint before computing
     const t0 = performance.now();
     const result = await answer(q, engine);
     render(result, meta);

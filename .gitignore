@@ -6,3 +6,4 @@ data/raw/
 .streamlit/secrets.toml
 site/
 data/processed/vectores_*.npy
+data/processed/oraciones_*.npz

@@ -2,7 +2,7 @@
 
 **Pregunta:** ¿se puede armar un asistente que responda sobre la ley laboral citando el artículo exacto, sin inventar nada, y que muestre en qué porcentaje acierta?
 
-**Resultado:** la demo corre entera en el navegador, sin servidor ni claves. En 47 preguntas de prueba encuentra el artículo correcto en primer lugar en el 53 % de los casos y entre los 3 que muestra en el 74 %. Cuando el artículo es el correcto, resalta la oración que responde en el 83 %. Rechaza 5 de 7 preguntas fuera de alcance. Los números se midieron en el navegador, con el mismo motor que usa la demo.
+**Resultado:** la demo corre entera en el navegador, sin servidor ni claves. En 47 preguntas de prueba encuentra el artículo correcto en primer lugar en el 53 % de los casos y entre los 3 que muestra en el 74 %. Cuando el artículo es el correcto, resalta la oración que responde en el 89 %. Rechaza 5 de 7 preguntas fuera de alcance. Los números se midieron en el navegador, con el mismo motor que usa la demo.
 
 - **Demo:** https://nachomuesa.github.io/portfolio-rag-laboral/
 - **Evaluación, con todos los fallos:** https://nachomuesa.github.io/portfolio-rag-laboral/evaluacion.html
@@ -22,7 +22,7 @@
 
 1. `rag.corpus` descarga las leyes y las separa en un registro por artículo, con título, sección y marca de derogado.
 2. `rag.retrieval` convierte cada artículo en un vector con [`jina-embeddings-v2-base-es`](https://huggingface.co/jinaai/jina-embeddings-v2-base-es) (Apache 2.0).
-3. `rag.extract` responde sin LLM: los 3 artículos más cercanos a la pregunta y, en cada uno, la oración más parecida. Si el mejor artículo queda debajo del umbral, dice que no encontró una respuesta segura.
+3. `rag.extract` responde sin LLM: los 3 artículos más cercanos a la pregunta y, en cada uno, la oración más parecida. Las oraciones se indexan de antemano, así que cada pregunta solo necesita un vector. Si el mejor artículo queda debajo del umbral, dice que no encontró una respuesta segura.
 4. En la demo, la pregunta se convierte en el navegador con la versión cuantizada del modelo (162 MB) usando [transformers.js](https://github.com/huggingface/transformers.js). La pregunta no sale de la computadora del visitante.
 
 ## Evaluación

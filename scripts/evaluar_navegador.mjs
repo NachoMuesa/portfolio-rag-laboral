@@ -44,12 +44,18 @@ try {
   console.log(`modelo listo en ${Math.round((Date.now() - t0) / 1000)} s`);
   const questions = await evaluate("fetch('datos/preguntas.json').then(r => r.json())");
   const respuestas = {};
+  const tiempos = [];
   for (const [i, q] of questions.entries()) {
+    const t = Date.now();
     respuestas[q.id] = await evaluate(`window.__asistente.raw(${JSON.stringify(q.pregunta)}, ${JSON.stringify(q.articulos_esperados[0] ?? null)})`);
+    tiempos.push(Date.now() - t);
     if ((i + 1) % 10 === 0) console.log(`${i + 1} de ${questions.length}`);
   }
   const navegador = await evaluate("navigator.userAgent");
-  writeFileSync(output, JSON.stringify({ navegador, fecha: new Date().toISOString(), respuestas }, null, 1));
+  const ordenados = [...tiempos].sort((a, b) => a - b);
+  const ms = { primera: tiempos[0], mediana: ordenados[Math.floor(ordenados.length / 2)], maxima: ordenados.at(-1) };
+  console.log(`ms por pregunta (respuesta + oración dentro del artículo esperado): ${JSON.stringify(ms)}`);
+  writeFileSync(output, JSON.stringify({ navegador, fecha: new Date().toISOString(), ms_por_pregunta: ms, respuestas }, null, 1));
   console.log(`${Object.keys(respuestas).length} respuestas guardadas en ${output}`);
   code = 0;
 } catch (error) {

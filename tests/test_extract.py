@@ -47,3 +47,20 @@ def test_answer_says_not_found_below_threshold() -> None:
 def test_overlap_measures_share_of_quote_words_in_sentence() -> None:
     assert overlap("catorce días corridos", "De catorce (14) días corridos cuando...") == 1.0
     assert overlap("veintiún días", "De catorce días") == 0.5
+
+
+def test_precomputed_sentence_vectors_are_used_without_embedding_again() -> None:
+    from rag.extract import build_sentence_index, sentence_for
+
+    retriever = Retriever([LONG, OTHER], embedder=FakeEmbedder())
+    retriever.sentences = build_sentence_index(retriever, FakeEmbedder())
+
+    class NoEmbedding(FakeEmbedder):
+        def embed_documents(self, texts):  # the precomputed index must make this unnecessary
+            raise AssertionError("sentences were embedded at question time")
+
+    retriever.embedder = NoEmbedding()
+    query = FakeEmbedder().embed_query("¿Cuántos días de vacaciones tengo?")
+    sentence, _ = sentence_for(query, LONG, retriever)
+
+    assert sentence in split_sentences(LONG.texto)

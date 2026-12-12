@@ -113,6 +113,8 @@ class Retriever:
         self._bm25 = BM25Okapi([tokenize(t, stem) for t in texts])
         self.embedder = embedder
         self._vectors = None
+        # Optional precomputed sentence vectors per article id: {id: (sentences, normalized matrix)}.
+        self.sentences: dict[str, tuple[list[str], np.ndarray]] | None = None
         if embedder is not None:
             matrix = vectors if vectors is not None else embedder.embed_documents(texts)
             self._vectors = matrix / np.linalg.norm(matrix, axis=1, keepdims=True)

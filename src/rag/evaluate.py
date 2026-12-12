@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 
 from rag.corpus import ROOT
-from rag.extract import answer, best_sentence, overlap, split_sentences
+from rag.extract import answer, load_demo, overlap, sentence_for
 from rag.retrieval import Retriever, load_articles, load_retriever, mrr, recall_at_k
 
 EVAL = ROOT / "eval"
@@ -54,8 +54,7 @@ def python_answers(retriever: Retriever, questions: list[dict], k: int = 5) -> d
         alone = None
         if q["articulos_esperados"]:
             article = retriever.article(q["articulos_esperados"][0])
-            query_vector = retriever.embedder.embed_query(q["pregunta"])
-            alone, _ = best_sentence(query_vector, split_sentences(article.texto) or [article.texto], retriever)
+            alone, _ = sentence_for(retriever.embedder.embed_query(q["pregunta"]), article, retriever)
         raw[q["id"]] = {"resultados": [{k2: r[k2] for k2 in ("id", "puntaje", "oracion")} for r in result["resultados"]],
                         "oracion_sola": alone}
     return raw
@@ -125,7 +124,7 @@ def main() -> None:
     articles = load_articles()
     full = load_retriever(variant="completo")
     quantized = load_retriever(variant="cuantizado")
-    demo = load_retriever(variant="cuantizado", doc_variant="completo")
+    demo = load_demo()
     configs = [
         ("BM25", Retriever(articles), "bm25"),
         ("BM25 + stemming", Retriever(articles, stem=True), "bm25"),

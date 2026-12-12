@@ -4,6 +4,7 @@ Usage: `python -m rag.static_site [--out site]` after `python -m rag.corpus` and
 Copies `web/` and writes the data the page needs:
 - `datos/articulos.json`: the articles in force, in the same order as the vectors;
 - `datos/vectores.bin`: their vectors (float32, built once with the full model);
+- `datos/oraciones.json` and `datos/oraciones.bin`: every sentence and its vector, so the page embeds only the question;
 - `datos/meta.json`: model, threshold, sources and the vector layout;
 - `datos/resultados.json`: the evaluation shown in `evaluacion.html`.
 """
@@ -18,7 +19,8 @@ from pathlib import Path
 import numpy as np
 
 from rag.corpus import PROCESSED, ROOT
-from rag.retrieval import EMBEDDING_MODEL, load_retriever
+from rag.extract import load_demo
+from rag.retrieval import EMBEDDING_MODEL
 
 WEB = ROOT / "web"
 EVAL = ROOT / "eval"
@@ -35,7 +37,7 @@ EXAMPLES = [
 
 
 def write_site(out: Path) -> Path:
-    retriever = load_retriever(variant="cuantizado", doc_variant="completo")
+    retriever = load_demo()
     results = json.loads((EVAL / "resultados.json").read_text(encoding="utf-8"))
     sources = json.loads((PROCESSED / "fuentes.json").read_text(encoding="utf-8"))
 
@@ -51,10 +53,16 @@ def write_site(out: Path) -> Path:
     (data / "articulos.json").write_text(json.dumps(articles, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     vectors = np.ascontiguousarray(retriever._vectors, dtype="<f4")
     (data / "vectores.bin").write_bytes(vectors.tobytes())
+    # Every sentence with the row of its article, and its vector: the page only embeds the question.
+    sentences = [[row, text] for row, a in enumerate(retriever.articles) for text in retriever.sentences[a.id][0]]
+    sentence_vectors = np.ascontiguousarray(np.vstack([retriever.sentences[a.id][1] for a in retriever.articles]), dtype="<f4")
+    (data / "oraciones.json").write_text(json.dumps(sentences, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (data / "oraciones.bin").write_bytes(sentence_vectors.tobytes())
     meta = {
         "modelo": EMBEDDING_MODEL,
         "dtype_pregunta": "q8",
         "vectores": {"filas": int(vectors.shape[0]), "dimension": int(vectors.shape[1]), "tipo": "float32 little-endian"},
+        "oraciones": {"filas": int(sentence_vectors.shape[0]), "modelo_documentos": "completo"},
         "umbral": results["respuestas"]["umbral"],
         "fuentes": [{k: s.get(k) for k in ("ley", "nombre", "url", "last_modified", "downloaded_at", "sha256", "articulos", "derogados")}
                     for s in sources],

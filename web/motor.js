@@ -31,27 +31,39 @@ export function rank(queryVector, vectors, dimension, k) {
   return scores.slice(0, k);
 }
 
-async function bestSentence(queryVector, article, embed) {
-  const sentences = splitSentences(article.texto);
-  const candidates = sentences.length ? sentences : [article.texto];
-  const vectors = await embed(candidates);
-  let best = 0;
-  vectors.forEach((v, i) => { if (dot(queryVector, v) > dot(queryVector, vectors[best])) best = i; });
-  return candidates[best];
+// Sentences come precomputed (datos/oraciones.*): `sentences` maps an article row to [[text, offset], ...]
+// where offset points into `sentenceVectors`. Only the question is embedded at query time.
+export function indexSentences(rows, dimension) {
+  const byArticle = new Map();
+  rows.forEach(([article, text], i) => {
+    if (!byArticle.has(article)) byArticle.set(article, []);
+    byArticle.get(article).push([text, i * dimension]);
+  });
+  return byArticle;
 }
 
-export async function answer(question, { articles, vectors, dimension, threshold, embed }, k = 3) {
-  const [queryVector] = await embed([question]);
-  const results = [];
-  for (const [row, score] of rank(queryVector, vectors, dimension, k)) {
-    const article = articles[row];
-    results.push({ ...article, puntaje: score, oracion: await bestSentence(queryVector, article, embed) });
+function bestSentence(queryVector, row, article, sentences, sentenceVectors) {
+  const candidates = sentences.get(row) ?? [[article.texto, -1]];
+  let best = candidates[0][0];
+  let bestScore = -Infinity;
+  for (const [text, offset] of candidates) {
+    if (offset < 0) break;
+    const score = dot(queryVector, sentenceVectors, offset);
+    if (score > bestScore) { bestScore = score; best = text; }
   }
+  return best;
+}
+
+export async function answer(question, { articles, vectors, dimension, threshold, embed, sentences, sentenceVectors }, k = 3) {
+  const [queryVector] = await embed([question]);
+  const results = rank(queryVector, vectors, dimension, k).map(([row, score]) => ({
+    ...articles[row], puntaje: score, oracion: bestSentence(queryVector, row, articles[row], sentences, sentenceVectors),
+  }));
   return { encontrado: results.length > 0 && results[0].puntaje >= threshold, umbral: threshold, resultados: results };
 }
 
 // The sentence the engine would highlight inside a given article (evaluation of sentence choice alone).
-export async function sentenceIn(question, article, embed) {
+export async function sentenceIn(question, row, { articles, embed, sentences, sentenceVectors }) {
   const [queryVector] = await embed([question]);
-  return bestSentence(queryVector, article, embed);
+  return bestSentence(queryVector, row, articles[row], sentences, sentenceVectors);
 }

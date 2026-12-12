@@ -76,14 +76,14 @@
     "metricas": {
       "articulo_correcto_primero": 0.5319,
       "articulo_correcto_top3": 0.7447,
-      "oracion_correcta": 0.4255,
-      "oracion_correcta_si_articulo_correcto": 0.8298,
+      "oracion_correcta": 0.4468,
+      "oracion_correcta_si_articulo_correcto": 0.8936,
       "respondibles_respondidas": 0.7872,
       "fuera_de_alcance_rechazadas": 0.7143
     },
     "conteos": {
-      "acierto": 16,
-      "articulo_en_top3": 14,
+      "acierto": 18,
+      "articulo_en_top3": 12,
       "fallo": 7,
       "dijo_no_encontrar": 10,
       "rechazo_correcto": 5,
@@ -151,13 +151,13 @@
           "Ley 24.013 art. 115"
         ],
         "puntaje": 0.544,
-        "oracion": "Para el supuesto en que el trabajador se encuentre en período de prueba no se requerirá la obligación de preaviso.",
+        "oracion": "b) por el empleador, de un (1) mes cuando el trabajador tuviese una antigüedad en el empleo que no exceda de cinco (5) años y de dos (2) meses cuando fuere superior.",
         "articulo_oracion": "LCT art. 231",
         "posicion": 1,
-        "oracion_correcta": false,
-        "oracion_correcta_si_articulo_correcto": false,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
         "encontrado": true,
-        "resultado": "articulo_en_top3"
+        "resultado": "acierto"
       },
       {
         "id": "q04",
@@ -247,7 +247,7 @@
         "articulo_oracion": "Ley 24.013 art. 69",
         "posicion": null,
         "oracion_correcta": false,
-        "oracion_correcta_si_articulo_correcto": false,
+        "oracion_correcta_si_articulo_correcto": true,
         "encontrado": true,
         "resultado": "fallo"
       },
@@ -266,13 +266,13 @@
           "LCT art. 168"
         ],
         "puntaje": 0.5149,
-        "oracion": "Para determinar la extensión de las vacaciones atendiendo a la antigüedad en el empleo, se computará como tal aquélla que tendría el trabajador al 31 de diciembre del año que correspondan las mismas.",
+        "oracion": "a) De catorce (14) días corridos cuando la antigüedad en el empleo no exceda de cinco (5) años.",
         "articulo_oracion": "LCT art. 150",
         "posicion": 1,
-        "oracion_correcta": false,
-        "oracion_correcta_si_articulo_correcto": false,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
         "encontrado": true,
-        "resultado": "articulo_en_top3"
+        "resultado": "acierto"
       },
       {
         "id": "q09",
@@ -336,7 +336,7 @@
           "LCT art. 166"
         ],
         "puntaje": 0.5413,
-        "oracion": "El trabajador percibirá retribución durante el período de vacaciones, la que se determinará de la siguiente manera:",
+        "oracion": "b) Si la remuneración se hubiere fijado por día o por hora, se abonará por cada día de vacación el importe que le hubiere correspondido percibir al trabajador en la jornada anterior a la fecha en que comience en el goce de las mismas, tomando a tal efecto la remuneración que deba abonarse conforme a las normas legales o convencionales o a lo pactado, si fuere mayor.",
         "articulo_oracion": "LCT art. 155",
         "posicion": 1,
         "oracion_correcta": false,
@@ -359,7 +359,7 @@
           "LCT art. 170"
         ],
         "puntaje": 0.4703,
-        "oracion": "La fecha de inicio de las vacaciones deberá ser notificada por escrito al trabajador con una antelación no menor a treinta (30) días, sin perjuicio de que las Convenciones Colectivas de Trabajo puedan establecer sistemas diferentes, conforme a las particularidades de cada actividad.",
+        "oracion": "El empleador deberá conceder el goce de vacaciones de cada año dentro del período comprendido entre el 1º de octubre y el 30 de abril del año siguiente.",
         "articulo_oracion": "LCT art. 154",
         "posicion": null,
         "oracion_correcta": false,
@@ -682,7 +682,7 @@
           "LCT art. 212"
         ],
         "puntaje": 0.5926,
-        "oracion": "La suspensión por causas económicas o disciplinarias dispuestas por el empleador no afectará el derecho del trabajador a percibir la remuneración por los plazos previstos, sea que aquélla se dispusiera estando el trabajador enfermo o accidentado, o que estas circunstancias fuesen sobrevinientes.",
+        "oracion": "En los casos que el trabajador tuviere carga de familia y por las mismas circunstancias se encontrara impedido de concurrir al trabajo, los períodos durante los cuales tendrá derecho a percibir su remuneración se extenderán a seis (6) y doce (12) meses respectivamente, según si su antigüedad fuese inferior o superior a cinco (5) años.",
         "articulo_oracion": "LCT art. 208",
         "posicion": 2,
         "oracion_correcta": false,
@@ -751,7 +751,7 @@
           "Ley 24.013 art. 69"
         ],
         "puntaje": 0.4776,
-        "oracion": "El trabajador deberá manifestar su decisión de continuar o no la relación laboral en un plazo de cinco (5) días de notificado, sea por escrito o presentándose ante el empleador.",
+        "oracion": "En caso que el empleador no cursara la notificación a que se hace referencia en el párrafo anterior, se considerará que rescinde unilateralmente el contrato y, por lo tanto, responderá por las consecuencias de la extinción del mismo.",
         "articulo_oracion": "LCT art. 98",
         "posicion": null,
         "oracion_correcta": false,
@@ -799,11 +799,11 @@
           "LCT art. 95"
         ],
         "puntaje": 0.4548,
-        "oracion": "En este supuesto la prueba estará a cargo de quien invoque la causal, y en caso de sentencia judicial que corrobore el origen discriminatorio del despido, corresponderá el pago de una indemnización agravada especial que ascenderá a un monto equivalente al cincuenta por ciento (50%) de la establecida por el artículo 245 de la ley 20.744 (t.o. 1976) y sus modificatorias o de la indemnización por antigüedad del régimen especial aplicable al caso.",
+        "oracion": "Será considerado despido por un acto de discriminación aquel originado por motivos de raza o etnia, religión, nacionalidad, ideología, opinión política o gremial, sexo o género, orientación sexual, posición económica, caracteres físicos o discapacidad.",
         "articulo_oracion": "LCT art. 245 bis",
         "posicion": 1,
-        "oracion_correcta": true,
-        "oracion_correcta_si_articulo_correcto": true,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": false,
         "encontrado": false,
         "resultado": "dijo_no_encontrar"
       },
@@ -822,7 +822,7 @@
           "LCT art. 17"
         ],
         "puntaje": 0.5192,
-        "oracion": "El empleador debe dispensar a todos los trabajadores igual trato en identidad de situaciones.",
+        "oracion": "Se considerará que existe trato desigual cuando se produzcan discriminaciones arbitrarias fundadas en razones de sexo, religión o raza, pero no cuando el diferente tratamiento responda a principios de bien común, como el que se sustente en la mayor eficacia, laboriosidad o contracción a sus tareas por parte del trabajador.",
         "articulo_oracion": "LCT art. 81",
         "posicion": 3,
         "oracion_correcta": false,
@@ -868,13 +868,13 @@
           "LCT art. 123"
         ],
         "puntaje": 0.5518,
-        "oracion": "En los casos de despido dispuesto por el empleador sin justa causa, habiendo o no mediado preaviso y luego de transcurrido el período de prueba, se deberá abonar al trabajador una indemnización equivalente a un (1) mes de sueldo por cada año de servicio o fracción mayor de tres (3) meses, tomando como base de cálculo la mejor remuneración mensual, normal y habitual devengada durante el último año o durante el tiempo de prestación de servicios si éste fuera menor.",
+        "oracion": "Dicha base salarial no podrá exceder el equivalente a tres (3) veces el importe del salario mensual promedio de las remuneraciones previstas en el Convenio Colectivo de Trabajo aplicable al trabajador al momento del despido, por la jornada legal o convencional, excluida la antigüedad.",
         "articulo_oracion": "LCT art. 245",
         "posicion": 1,
-        "oracion_correcta": false,
-        "oracion_correcta_si_articulo_correcto": false,
+        "oracion_correcta": true,
+        "oracion_correcta_si_articulo_correcto": true,
         "encontrado": true,
-        "resultado": "articulo_en_top3"
+        "resultado": "acierto"
       },
       {
         "id": "q35",
@@ -937,7 +937,7 @@
           "LCT art. 168"
         ],
         "puntaje": 0.5182,
-        "oracion": "El pago deberá efectuarse en los días y horas previamente señalados por el empleador.",
+        "oracion": "Por cada mes no podrán fijarse más de seis (6) días de pago.",
         "articulo_oracion": "LCT art. 129",
         "posicion": null,
         "oracion_correcta": false,
@@ -983,13 +983,13 @@
           "Ley 24.013 art. 113"
         ],
         "puntaje": 0.5256,
-        "oracion": "Nombre íntegro o razón social del empleador, su domicilio y su Clave Única de Identificación Tributaria (CUIT);",
+        "oracion": "El recibo de pago deberá necesariamente contener, como mínimo, las siguientes enunciaciones:",
         "articulo_oracion": "LCT art. 140",
         "posicion": 1,
-        "oracion_correcta": true,
-        "oracion_correcta_si_articulo_correcto": true,
+        "oracion_correcta": false,
+        "oracion_correcta_si_articulo_correcto": false,
         "encontrado": true,
-        "resultado": "acierto"
+        "resultado": "articulo_en_top3"
       },
       {
         "id": "q40",
@@ -1079,7 +1079,7 @@
         "articulo_oracion": "LCT art. 129",
         "posicion": 2,
         "oracion_correcta": false,
-        "oracion_correcta_si_articulo_correcto": false,
+        "oracion_correcta_si_articulo_correcto": true,
         "encontrado": false,
         "resultado": "dijo_no_encontrar"
       },
@@ -1242,7 +1242,7 @@
           "LCT art. 131"
         ],
         "puntaje": 0.3856,
-        "oracion": "El empleador podrá efectuar adelantos de remuneraciones al trabajador hasta un cincuenta (50) por ciento de las mismas, correspondientes a no más de un período de pago.",
+        "oracion": "Los recibos por anticipo o entregas a cuenta de salarios, hechos al trabajador, deberán ajustarse en su forma y contenido a lo que se prevé en los artículos 138, 139 y 140, incisos a), b), g), h) e i) de la presente ley.",
         "articulo_oracion": "LCT art. 130",
         "encontrado": false,
         "resultado": "rechazo_correcto"
@@ -1306,8 +1306,8 @@
   "respuestas_python": {
     "articulo_correcto_primero": 0.5106,
     "articulo_correcto_top3": 0.7234,
-    "oracion_correcta": 0.3617,
-    "oracion_correcta_si_articulo_correcto": 0.8085,
+    "oracion_correcta": 0.4043,
+    "oracion_correcta_si_articulo_correcto": 0.8723,
     "respondibles_respondidas": 0.7872,
     "fuera_de_alcance_rechazadas": 0.7143
   }
