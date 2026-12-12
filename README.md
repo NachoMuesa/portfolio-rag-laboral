@@ -1,5 +1,7 @@
 # Asistente de ley laboral argentina, con citas y evaluación
 
+[![Publicación](https://github.com/NachoMuesa/portfolio-rag-laboral/actions/workflows/pages.yml/badge.svg)](https://github.com/NachoMuesa/portfolio-rag-laboral/actions/workflows/pages.yml)
+
 **Pregunta:** ¿se puede armar un asistente que responda sobre la ley laboral citando el artículo exacto, sin inventar nada, y que muestre en qué porcentaje acierta?
 
 **Resultado:** la demo corre entera en el navegador, sin servidor ni claves. En 47 preguntas de prueba encuentra el artículo correcto en primer lugar en el 53 % de los casos y entre los 3 que muestra en el 74 %. Cuando el artículo es el correcto, resalta la oración que responde en el 89 %. Rechaza 5 de 7 preguntas fuera de alcance. Los números se midieron en el navegador, con el mismo motor que usa la demo.
@@ -76,3 +78,7 @@ eval/                    preguntas de prueba y resultados
 - No es asesoramiento legal. No incluye convenios colectivos, decretos reglamentarios ni jurisprudencia.
 - No redacta respuestas: muestra texto literal de la ley. La redacción con un LLM y cita obligatoria queda preparada para cuando haya una clave de API; la clave iría en el gestor de secretos del hosting, nunca en el repositorio.
 - El umbral de "no encontré" se eligió sobre las mismas preguntas que se usan para medirlo, así que su resultado es optimista.
+
+## Licencia
+
+El código está bajo licencia [MIT](LICENSE). Los textos legales son de InfoLEG y se reproducen citando la fuente; el modelo jina-embeddings-v2-base-es es Apache 2.0.
