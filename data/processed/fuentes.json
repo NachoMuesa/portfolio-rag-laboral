@@ -1,0 +1,50 @@
+[
+  {
+    "id": "lct",
+    "ley": "LCT",
+    "nombre": "Ley 20.744 de Contrato de Trabajo (texto ordenado y actualizado)",
+    "url": "http://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm",
+    "last_modified": null,
+    "downloaded_at": "2026-12-12T14:14:31+00:00",
+    "bytes": 249911,
+    "sha256": "6c7f515edca5ee27e10103d1ad47e111fb89ffd45488d8e81410954ddd417561",
+    "articulos": 286,
+    "derogados": 15
+  },
+  {
+    "id": "ley24013",
+    "ley": "Ley 24.013",
+    "nombre": "Ley 24.013 Nacional de Empleo (texto actualizado)",
+    "url": "http://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/412/texact.htm",
+    "last_modified": null,
+    "downloaded_at": "2026-12-12T14:14:32+00:00",
+    "bytes": 100305,
+    "sha256": "2a2fedb493126e46fe308720d1756845032e7bc1b04739d89342fa5d5db5d920",
+    "articulos": 162,
+    "derogados": 32
+  },
+  {
+    "id": "ley25323",
+    "ley": "Ley 25.323",
+    "nombre": "Ley 25.323 de indemnizaciones laborales",
+    "url": "http://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64554/norma.htm",
+    "last_modified": null,
+    "downloaded_at": "2026-12-12T14:14:32+00:00",
+    "bytes": 4894,
+    "sha256": "5edb5bab9451fc55de69a6dd49da0ab2c0f200499c2abf6035dbcef8a5c99f94",
+    "articulos": 4,
+    "derogados": 0
+  },
+  {
+    "id": "ley11544",
+    "ley": "Ley 11.544",
+    "nombre": "Ley 11.544 de jornada de trabajo (texto actualizado)",
+    "url": "http://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/63368/texact.htm",
+    "last_modified": null,
+    "downloaded_at": "2026-12-12T14:14:32+00:00",
+    "bytes": 8849,
+    "sha256": "10fb1a8adf2afc8e9d727b4cec07614e3009278efc10fcc18e8f4b8b263e5bb9",
+    "articulos": 13,
+    "derogados": 1
+  }
+]
