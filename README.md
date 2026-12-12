@@ -4,11 +4,11 @@
 
 **Pregunta:** ¿se puede armar un asistente que responda sobre la ley laboral citando el artículo exacto, sin inventar nada, y que muestre en qué porcentaje acierta?
 
-**Resultado:** la demo corre entera en el navegador, sin servidor ni claves. En 47 preguntas de prueba encuentra el artículo correcto en primer lugar en el 53 % de los casos y entre los 3 que muestra en el 74 %. Cuando el artículo es el correcto, resalta la oración que responde en el 89 %. Rechaza 5 de 7 preguntas fuera de alcance. Los números se midieron en el navegador, con el mismo motor que usa la demo.
+**Resultado:** la demo corre entera en el navegador, sin servidor ni claves. En 47 preguntas de prueba encuentra el artículo correcto en primer lugar en el 53 % de los casos y entre los 3 que muestra en el 74 %. Cuando el artículo es el correcto, resalta la oración que responde en el 89 %. Rechaza 5 de 7 preguntas fuera de alcance, pero también deja sin respuesta 10 de las 47 que sí la tenían. Los números se midieron en el navegador, con el mismo motor que usa la demo.
 
 - **Demo:** https://nachomuesa.github.io/portfolio-rag-laboral/
 - **Evaluación, con todos los fallos:** https://nachomuesa.github.io/portfolio-rag-laboral/evaluacion.html
-- **Caso de estudio:** [`docs/caso-de-estudio.md`](docs/caso-de-estudio.md)
+- **Caso de estudio:** [caso completo en el sitio](https://nachomuesa.github.io/proyectos/asistente-rag-con-evaluacion/) (resumen en [`docs/caso-de-estudio.md`](docs/caso-de-estudio.md))
 
 ## Datos
 
@@ -38,6 +38,8 @@
 | Embeddings cuantizados (162 MB) | 0,41 | 0,64 | 0,72 | 0,57 |
 | Artículos con el modelo completo, pregunta con el cuantizado | 0,48 | 0,69 | 0,73 | 0,63 |
 | **Demo medida en el navegador** | **0,50** | **0,71** | **0,71** | **0,63** |
+
+Son dos medidas distintas y las dos son correctas. El 74 % del titular es la proporción de las 47 preguntas con respuesta que tienen al menos un artículo esperado entre los 3 primeros (35 de 47). El Recall@3 de la tabla (0,71) promedia la fracción de artículos esperados que aparecen, y 4 preguntas esperan 2 artículos, por eso es algo menor. En la corrida del navegador cada pregunta guardó 5 resultados; el Recall@5 es igual al Recall@3 porque ningún artículo esperado quedó en 4.º ni 5.º lugar (el primer artículo correcto estuvo 25 veces en 1.º, 8 en 2.º, 2 en 3.º y 12 veces no apareció).
 
 La tabla completa (también BM25 con stemming e híbrido RRF) y cada pregunta con su resultado están en la [página de evaluación](https://nachomuesa.github.io/portfolio-rag-laboral/evaluacion.html).
 
@@ -76,7 +78,7 @@ eval/                    preguntas de prueba y resultados
 ## Límites
 
 - No es asesoramiento legal. No incluye convenios colectivos, decretos reglamentarios ni jurisprudencia.
-- No redacta respuestas: muestra texto literal de la ley. La redacción con un LLM y cita obligatoria queda preparada para cuando haya una clave de API; la clave iría en el gestor de secretos del hosting, nunca en el repositorio.
+- No redacta respuestas: muestra texto literal de la ley. Todavía no existe una versión con LLM: redactar con un LLM y cita obligatoria es un paso siguiente posible, no está implementado.
 - El umbral de "no encontré" se eligió sobre las mismas preguntas que se usan para medirlo, así que su resultado es optimista.
 
 ## Licencia
