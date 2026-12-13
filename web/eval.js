@@ -54,11 +54,17 @@ async function main() {
     "cada una mueve el porcentaje 14 puntos. Las tarjetas cuentan una pregunta como acertada si aparece alguno de sus " +
     "artículos esperados; el recall de la tabla promedia cuántos de ellos aparecen, por eso puede dar un poco menos.";
 
+  // Each cell carries its column name so narrow screens can stack rows as cards.
+  const rotular = (id, row) => {
+    const names = [...$(id).tHead.rows[0].cells].map((c) => c.textContent.trim());
+    [...row.cells].forEach((td, i) => td.setAttribute("data-rotulo", names[i]));
+    return row;
+  };
   $("tabla-config").tBodies[0].replaceChildren(...data.recuperacion.map((row) => {
     const r = row.metricas;
-    return el("tr", { class: row.configuracion === data.demo ? "demo" : "" },
+    return rotular("tabla-config", el("tr", { class: row.configuracion === data.demo ? "demo" : "" },
       el("td", {}, row.configuracion),
-      ...["recall@1", "recall@3", "recall@5", "mrr"].map((k) => el("td", { class: "num" }, num(r[k]))));
+      ...["recall@1", "recall@3", "recall@5", "mrr"].map((k) => el("td", { class: "num" }, num(r[k])))));
   }));
 
   const select = $("f-resultado");
@@ -66,12 +72,12 @@ async function main() {
     ...Object.entries(OUTCOMES).map(([k, label]) => el("option", { value: k }, `${label} (${c[k]})`)));
   const draw = () => {
     const rows = a.detalle.filter((r) => !select.value || r.resultado === select.value);
-    $("tabla-casos").tBodies[0].replaceChildren(...rows.map((r) => el("tr", {},
+    $("tabla-casos").tBodies[0].replaceChildren(...rows.map((r) => rotular("tabla-casos", el("tr", {},
       el("td", {}, r.pregunta),
       el("td", {}, r.esperados.length ? el("span", { class: "ids" }, r.esperados.join(", ")) : "—"),
       el("td", {}, ids(r.recuperados, r.esperados), el("br"), el("span", { class: "puntaje" }, `similitud ${num(r.puntaje)}`)),
       el("td", {}, r.oracion),
-      el("td", {}, el("span", { class: `etiqueta-resultado r-${r.resultado}` }, OUTCOMES[r.resultado])))));
+      el("td", {}, el("span", { class: `etiqueta-resultado r-${r.resultado}` }, OUTCOMES[r.resultado]))))));
     $("f-estado").textContent = `${rows.length} preguntas`;
   };
   select.addEventListener("change", draw);

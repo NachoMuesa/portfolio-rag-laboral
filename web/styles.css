@@ -67,7 +67,7 @@ mark { background: color-mix(in srgb, var(--accent) 25%, transparent); color: va
 .metrica .valor { font-size: 2rem; font-weight: 600; line-height: 1.2; margin: 4px 0; }
 .metrica .etiqueta, .metrica .detalle { color: var(--muted); font-size: 0.85rem; }
 
-.tabla-envoltura { overflow-x: auto; }
+.tabla-envoltura { overflow-x: visible; }
 table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
 caption { text-align: left; color: var(--muted); padding-bottom: 8px; }
 th, td { padding: 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
@@ -83,6 +83,25 @@ tr.demo td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .filtro { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; color: var(--muted); font-size: 0.9rem; }
 .filtro select { max-width: 100%; min-width: 0; background: var(--surface); color: var(--text); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; font: inherit; }
 .filtro #f-estado { min-width: 0; overflow-wrap: anywhere; }
+/* Narrow screens: each row becomes a stacked card, so the tables never scroll sideways. */
+@media (max-width: 48rem) {
+  #tabla-config thead, #tabla-casos thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  #tabla-config, #tabla-config tbody, #tabla-config tr, #tabla-config td,
+  #tabla-casos, #tabla-casos tbody, #tabla-casos tr, #tabla-casos td { display: block; width: 100%; }
+  #tabla-config tr, #tabla-casos tr { border: 1px solid var(--rule); border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; }
+  #tabla-config td, #tabla-casos td { border-bottom: 0; padding: 4px 0; overflow-wrap: anywhere; }
+  #tabla-config caption, #tabla-casos caption { display: block; }
+  #tabla-config tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  #tabla-config td:first-child { grid-column: 1 / -1; }
+  #tabla-config td.num { text-align: left; }
+  tr.demo { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  tr.demo td { background: none; }
+  #tabla-config td[data-rotulo]::before, #tabla-casos td[data-rotulo]::before {
+    content: attr(data-rotulo); display: block; color: var(--muted); font-size: 0.78rem; font-weight: 600;
+  }
+}
 .ids { font: 0.8rem "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
 .ids .ok { color: var(--text); font-weight: 600; }
 
