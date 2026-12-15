@@ -2,6 +2,8 @@
 
 [![Publicación](https://github.com/NachoMuesa/portfolio-rag-laboral/actions/workflows/pages.yml/badge.svg)](https://github.com/NachoMuesa/portfolio-rag-laboral/actions/workflows/pages.yml)
 
+> **In English:** An assistant for Argentine labor law that finds the article answering a question and shows the literal text of the law, running entirely in the browser with no server or API keys. On 47 test questions, the correct article is the first result 53% of the time and among the 3 results shown 74% of the time. It rejects 5 of 7 out-of-scope questions, but also leaves 10 of the 47 answerable questions unanswered.
+
 **Pregunta:** ¿se puede armar un asistente que responda sobre la ley laboral citando el artículo exacto con el texto literal de la ley, y que muestre en qué porcentaje acierta?
 
 **Resultado:** la demo corre entera en el navegador, sin servidor ni claves. En 47 preguntas de prueba encuentra el artículo correcto en primer lugar en el 53 % de los casos y entre los 3 que muestra en el 74 %. Cuando el artículo es el correcto, resalta la oración que responde en el 89 %. Rechaza 5 de 7 preguntas fuera de alcance, pero también deja sin respuesta 10 de las 47 que sí la tenían. Los números se midieron en el navegador, con el mismo motor que usa la demo.
